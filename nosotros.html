@@ -33,6 +33,7 @@
   <!-- Estilos compartidos -->
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="suscripcion.css">
 </head>
 
 <body class="bp-page">
@@ -113,7 +114,7 @@
       </div>
     </section>
 
-   
+
     <section
       class="acerca-content"
       aria-label="La idea detrás de 1UP"
@@ -137,6 +138,37 @@
     </section>
 
   </main>
+
+  <!-- BANDA DE SUSCRIPCIÓN -->
+  <section class="sub-band" id="suscripcion" aria-labelledby="sub-band-title">
+    <div class="container sub-band__inner">
+
+      <div class="sub-band__text">
+        <p class="eyebrow light"><span class="status-dot"></span>Lista de 1UP</p>
+        <h2 id="sub-band-title">Sumate y subí de nivel tu comunicación.</h2>
+        <p>Ideas, recursos y plantillas para comunicar tu negocio, directo a tu correo. Sin spam, cancelás cuando quieras.</p>
+      </div>
+
+      <form id="sub-form" class="sub-band__form" novalidate>
+        <div class="sub-band__row">
+          <label class="sr-only" for="sub-name">Tu nombre</label>
+          <input id="sub-name" name="name" type="text" placeholder="Tu nombre" autocomplete="name" required />
+          <label class="sr-only" for="sub-email">Tu email</label>
+          <input id="sub-email" name="email" type="email" placeholder="tu@email.com" autocomplete="email" required />
+        </div>
+        <button id="sub-button" class="sub-band__btn" type="submit">Suscribirme <span aria-hidden="true">→</span></button>
+
+        <!-- honeypot antispam: invisible para humanos -->
+        <div class="sub-hp" aria-hidden="true">
+          <label>No completar<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p class="sub-band__fine">Al suscribirte aceptás recibir emails de 1UP. Te podés dar de baja cuando quieras.</p>
+        <p id="sub-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+    </div>
+  </section>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -228,6 +260,8 @@
     document.querySelector("#year").textContent =
       new Date().getFullYear();
   </script>
+
+  <script src="formulario-suscripcion.js"></script>
 
 </body>
 </html>
