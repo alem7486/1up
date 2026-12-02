@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Recursos | 1UP</title>
+
+  <meta
+    name="description"
+    content="Descargables gratuitos de 1UP para ordenar tu comunicación y vender mejor. Material para aplicar, no solo para guardar."
+  >
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link rel="icon" type="image/x-icon" href="/favicon_io/favicon-32x32.png">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Íconos del footer -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+  >
+
+  <!-- Estilos compartidos -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="suscripcion.css">
+
+  <!-- Color de las tarjetas según el nivel -->
+  <style>
+    .service-grid .nivel-inicio { background: var(--lime); }
+    .service-grid .nivel-crecimiento { background: var(--lav); }
+    .service-grid .nivel-todos { background: var(--paper); }
+
+    .nivel-leyenda {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+      font: 500 .7rem var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .8);
+    }
+    .nivel-leyenda li { display: flex; align-items: center; gap: 8px; }
+    .nivel-leyenda .chip {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, .4);
+    }
+    .nivel-leyenda .chip.nivel-inicio { background: var(--lime); }
+    .nivel-leyenda .chip.nivel-crecimiento { background: var(--lav); }
+    .nivel-leyenda .chip.nivel-todos { background: var(--paper); }
+    /* Estado "Próximamente" en tarjetas aún no disponibles */
+    .card-link.is-soon { opacity: .5; border-bottom-style: dashed; cursor: default; }
+  </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1059176507182717');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1059176507182717&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+
+<body class="bp-page">
+
+  <!-- NAV -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+
+      <a class="logo" href="index.html#inicio" aria-label="1UP, volver al inicio">
+        <img src="logo1up.png" alt="1UP">
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+        aria-label="Abrir menú"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <a href="index.html#quepasa">¿QUÉ PASA?</a>
+        <a href="index.html#niveles">¿En qué nivel estás?</a>
+        <a href="blog.html">Blog</a>
+        <a href="recursos.html" aria-current="page">Recursos</a>
+        <a href="nosotros.html">¿Quién soy?</a>
+        <a class="nav-cta" href="index.html#contacto">CONTACTO <span aria-hidden="true">↗</span></a>
+        <a class="lang-switch" href="en/index.html" lang="en" hreflang="en">EN</a>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main id="contenido">
+
+    <!-- Encabezado -->
+    <section class="bp-article-head" aria-labelledby="recursos-titulo">
+      <div class="container">
+        <p class="eyebrow light">Recursos</p>
+
+        <h1 id="recursos-titulo">
+          Material para <span class="accent1">aplicar</span>, no solo para guardar.
+        </h1>
+
+        <p class="lead">
+          Descargables gratuitos para ordenar tu comunicación y vender mejor. Cada uno es una herramienta concreta que podés usar hoy en tu negocio.</p>
+            <ul class="nivel-leyenda">
+          <li><span class="chip nivel-inicio"></span> Nivel 1-2</li>
+          <li><span class="chip nivel-crecimiento"></span> Nivel 2-3</li>
+                 <li><span class="chip nivel-todos"></span> Para todos</li>
+        </ul>
+          <div class="service-grid">
+
+             <article class="service-card nivel-inicio">
+               <span class="card-number">01</span>
+               <p class="tag">NIVEL 1-2</p>
+               <h3>Tu presentación en pocas palabras</h3>
+               <p>La fórmula de 4 partes para presentarte en cualquier red, con versiones para Instagram y TikTok y espacio para completar.</p>
+               <ul>
+                 <li>Versiones para Instagram y TikTok</li>
+                 <li>Plantilla para completar</li>
+               </ul>
+               <a class="card-link" href="recursos/presentacion-pocas-palabras.pdf" target="_blank" rel="noopener">Descargar <span aria-hidden="true">↓</span></a>
+             </article>
+    
+             <article class="service-card nivel-inicio">
+               <span class="card-number">02</span>
+               <p class="tag">NIVEL 1-2</p>
+               <h3>¿Tu mensaje se entiende?</h3>
+               <p>Una lista de 7 preguntas para auditar tu bio, tu web y cómo contás tu negocio, en 5 minutos.</p>
+               <ul>
+                 <li>Detectá dónde se pierde tu cliente</li>
+                 <li>Formato de 1 carilla, imprimible</li>
+               </ul>
+               <span class="card-link is-soon">Próximamente</span>
+             </article>
+      
+    
+             <article class="service-card nivel-crecimiento">
+               <span class="card-number">03</span>
+               <p class="tag">NIVEL 2-3</p>
+               <h3>Plan de contenido de 1 semana</h3>
+               <p>Una plantilla con pilares y qué publicar cada día, para dejar de improvisar el feed.</p>
+               <ul>
+                 <li>Pensada para emprendedores</li>
+                 <li>Lista para completar y usar</li>
+               </ul>
+               <span class="card-link is-soon">Próximamente</span>
+             </article>
+    
+             <article class="service-card nivel-todos">
+               <span class="card-number">04</span>
+               <p class="tag">PARA TODOS</p>
+               <h3>30 ganchos para frenar el scroll</h3>
+               <p>Un listado de 30 primeras líneas adaptables a cualquier negocio para que te dejen de pasar de largo.</p>
+               <ul>
+                 <li>Para Reels, posts y mails</li>
+                 <li>Copiá, adaptá, publicá</li>
+               </ul>
+               <span class="card-link is-soon">Próximamente</span>
+             </article>
+    
+             <article class="service-card nivel-todos">
+               <span class="card-number">05</span>
+               <p class="tag">PARA TODOS</p>
+               <h3>Usá IA sin perder tu voz</h3>
+               <p>Una mini-guía con prompts base y cómo editarlos para que suenen a vos y no a cualquiera.</p>
+               <ul>
+                 <li>IA con criterio, no en piloto automático</li>
+                 <li>Prompts listos para usar</li>
+               </ul>
+               <span class="card-link is-soon">Próximamente</span>
+             </article>
+    
+           </div>
+         </div>
+       </section>
+   
+      </div>
+  
+
+        <!--
+          CÓMO ACTIVAR CADA DESCARGA:
+          1) Subí el archivo (PDF/plantilla) a tu repo, por ejemplo en una carpeta /recursos.
+          2) Reemplazá el href="#" de cada tarjeta por la ruta del archivo (ej: href="recursos/checklist-mensaje.pdf").
+          3) Si un recurso todavía NO está listo, cambiá el texto "Descargar ↓" por "Pronto"
+             y quitá el href (o dejá href="#suscripcion") para que avise por la lista.
+        -->
+
+  </main>
+
+
+  <!-- BANDA DE SUSCRIPCIÓN -->
+  <section class="sub-band" id="suscripcion" aria-labelledby="sub-band-title">
+    <div class="container sub-band__inner">
+
+      <div class="sub-band__text">
+        <p class="eyebrow light"><span class="status-dot"></span>Lista de 1UP</p>
+        <h2 id="sub-band-title">¿No querés perderte ningún recurso?</h2>
+        <p>Suscribite y te aviso por mail cada vez que suba uno nuevo. De paso, te llegan ideas y plantillas para comunicar tu negocio. Sin spam, cancelás cuando quieras.</p>
+      </div>
+
+      <form id="sub-form" class="sub-band__form" novalidate>
+        <div class="sub-band__row">
+          <label class="sr-only" for="sub-email">Tu email</label>
+          <input id="sub-email" name="email" type="email" placeholder="tu@email.com" autocomplete="email" required />
+          <button id="sub-button" class="sub-band__btn" type="submit">Suscribirme <span aria-hidden="true">→</span></button>
+        </div>
+
+        <!-- honeypot antispam: invisible para humanos -->
+        <div class="sub-hp" aria-hidden="true">
+          <label>No completar<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p class="sub-band__fine">Al suscribirte aceptás recibir emails de 1UP. Te podés dar de baja cuando quieras.</p>
+        <p id="sub-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+
+      <a class="logo" href="index.html#inicio" aria-label="1UP, volver al inicio">
+        <img src="logo2.png" alt="1UP">
+      </a>
+
+      <p class="footer-description">
+        Comunicación para negocios con algo valioso que decir.
+      </p>
+
+      <div class="footer-socials" role="group" aria-label="Redes sociales">
+        <a href="https://www.facebook.com/1up.myc/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de 1UP">
+          <i class="bi bi-facebook" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com/1up.myc/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de 1UP">
+          <i class="bi bi-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.linkedin.com/company/1up.myc/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de 1UP">
+          <i class="bi bi-linkedin" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <p class="footer-legal">
+        1UP® es una marca registrada ·
+        <span id="year"></span>
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- Menú móvil y año del footer -->
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector("#nav-menu");
+
+    function closeMenu() {
+      navMenu.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Abrir menú");
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+    });
+
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        const wasOpen = navMenu.classList.contains("open");
+        closeMenu();
+        if (wasOpen) {
+          menuButton.focus();
+        }
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+
+  <script src="formulario-suscripcion.js"></script>
+
+</body>
+</html>
