@@ -165,12 +165,15 @@ src="https://www.facebook.com/tr?id=1059176507182717&ev=PageView&noscript=1"
 
         <br>
 
-        <h3>IMPORTANTE: </h3> <p>De momento solo está disponible la tienda e-commerce en Argentina. Si estás en otro país o no sabés en qué nivel estás, no te preocupes. Completá el formulario y me pondré en contacto con vos lo antes posible.</p>
-
-   <a class="button store-stage__primary" href="https://1up.emprendeyaplus.com.ar/" target="_blank" rel="noopener noreferrer">Ir a la tienda<span aria-hidden="true">↗</span></a></h3>
-
-  <a class="button store-stage__primary" href="#contacto" rel="noopener noreferrer">Ir al formulario <span aria-hidden="true">↗</span></a></h3>
-
+        <div class="pais-aviso reveal">
+          <p class="eyebrow">Desde cualquier parte</p>
+          <h3>Podés contactarme desde cualquier lugar</h3>
+          <p>Completá el formulario, agendamos una llamada para conocer tu negocio y te envío una propuesta a medida. El pago se hace por transferencia bancaria, Wise, Global 66 o cripto.</p>
+          <p class="pais-aviso__nota">La tienda online por ahora está disponible solo para Argentina.</p>
+          <div class="pais-aviso__acciones">
+            <a class="button store-stage__primary" href="#contacto">Quiero trabajar con vos <span aria-hidden="true">→</span></a>
+            <a class="button store-stage__primary pais-aviso__secundario" href="https://1up.emprendeyaplus.com.ar/" target="_blank" rel="noopener noreferrer">Tienda (Argentina) <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
 
       </div>
@@ -229,6 +232,17 @@ src="https://www.facebook.com/tr?id=1059176507182717&ev=PageView&noscript=1"
       </div>
 
       <div class="contact-stage__field">
+        <label for="country">¿Desde qué país me escribís?</label>
+        <select id="country" name="country" required>
+          <option value="" disabled selected>Elegí tu país</option>
+          <option>Argentina</option>
+          <option>Chile</option>
+          <option>Uruguay</option>
+          <option>Otro</option>
+        </select>
+      </div>
+
+      <div class="contact-stage__field">
         <label for="message">Contame cuál es tu negocio</label>
         <textarea
           id="message"
@@ -240,7 +254,7 @@ src="https://www.facebook.com/tr?id=1059176507182717&ev=PageView&noscript=1"
       </div>
 
       <p class="contact-stage__hint">
-        No hace falta que sepas tu nivel, contame con tus palabras lo mayor detallado posible.
+        No hace falta que sepas tu nivel, contame con tus palabras y con el mayor detalle posible.
       </p>
 
       <button

@@ -290,6 +290,7 @@ h1,h2,h3,p{margin-top:0}h1{max-width:790px;margin-bottom:25px;font-size:clamp(3.
 }
 
 #contacto .contact-stage__field input,
+#contacto .contact-stage__field select,
 #contacto .contact-stage__field textarea {
   display: block;
   width: 100%;
@@ -318,6 +319,7 @@ h1,h2,h3,p{margin-top:0}h1{max-width:790px;margin-bottom:25px;font-size:clamp(3.
 }
 
 #contacto .contact-stage__field input:focus-visible,
+#contacto .contact-stage__field select:focus-visible,
 #contacto .contact-stage__field textarea:focus-visible,
 #contacto .contact-stage__submit:focus-visible {
   outline: 3px solid var(--deep, #0c1233);
@@ -413,3 +415,14 @@ h1,h2,h3,p{margin-top:0}h1{max-width:790px;margin-bottom:25px;font-size:clamp(3.
   display:none;
 }
 
+
+
+/* Aviso para Chile y otros países */
+.pais-aviso{margin-top:48px;padding:26px;background:var(--paper);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--coral);max-width:760px}
+.pais-aviso h3{margin-bottom:10px;font-size:1.55rem;letter-spacing:-.05em}
+.pais-aviso p{max-width:620px}
+.pais-aviso__nota{font:.75rem var(--mono);opacity:.75}
+.pais-aviso__acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.pais-aviso__secundario{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.pais-aviso .button{background:var(--lime);color:var(--ink);border:1px solid var(--ink)}
+.pais-aviso .pais-aviso__secundario{background:transparent}

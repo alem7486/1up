@@ -23,8 +23,13 @@ if (!emailPattern.test(emailValue)) {
 }
 
     const params = new URLSearchParams();
-    form.querySelectorAll("input, textarea").forEach(function (field) {
-      params.append(field.name || field.id, field.value);
+    const countryField = document.getElementById("country");
+    const country = countryField ? countryField.value : "";
+    form.querySelectorAll("input, textarea, select").forEach(function (field) {
+      let value = field.value;
+      // El país se suma al mensaje para que quede guardado en la planilla de Leads
+      if (field.name === "message" && country) value = "[País: " + country + "] " + value;
+      params.append(field.name || field.id, value);
     });
     params.append("lang", document.documentElement.lang || "es");
 
