@@ -154,27 +154,80 @@ src="https://www.facebook.com/tr?id=1059176507182717&ev=PageView&noscript=1"
         <div class="method-title reveal">
           <p class="eyebrow">Tu punto de partida</p>
           <h2>¿En qué nivel estás?</h2>
-          <p>Elegí la situación que más se parezca a la tuya.</p>
+          <p>Elegí la situación que más se parezca a la tuya y mirá qué hacemos juntos para pasar al siguiente. Antes de la sesión te voy a pedir más datos de tu marca o negocio.</p>
         </div>
-        <ol class="timeline">
-          <li class="reveal"><span>NIVEL 1</span><div><h3>Todavía no empecé</h3><p>Tengo mi propio emprendimiento, pero aún no tengo presencia digital.</p></div></li>
-          <li class="reveal"><span>NIVEL 2</span><div><h3>Ya estoy comunicando</h3><p>Abrí algunos canales digitales, pero no sé si realmente conectan con mi audiencia. No tengo idea para dónde ir.</p></div></li>
-          <li class="reveal"><span>NIVEL 3</span><div><h3>¡Tengo comunidad!</h3><p>Tengo más de una red social, armé una comunidad pero todavía no vendí nada por ahí.</p></div></li>
-          <li class="reveal"><span>NIVEL 4</span><div><h3>Vendo con marketing digital</h3><p>Tengo redes, varios seguidores, una web o tienda e-commerce. Quiero vender masivamente o que alguien maneje mi comunicación.</p></div></li>
-        </ol>
 
-        <br>
-
-        <div class="pais-aviso reveal">
-          <p class="eyebrow">Desde cualquier parte</p>
-          <h3>Podés contactarme desde cualquier lugar</h3>
-          <p>Completá el formulario, agendamos una llamada para conocer tu negocio y te envío una propuesta a medida. El pago se hace por transferencia bancaria, Wise, Global 66 o cripto.</p>
-          <p class="pais-aviso__nota">La tienda online por ahora está disponible solo para Argentina.</p>
-          <div class="pais-aviso__acciones">
-            <a class="button store-stage__primary" href="#contacto">Quiero trabajar con vos <span aria-hidden="true">→</span></a>
-            <a class="button store-stage__primary pais-aviso__secundario" href="https://1up.emprendeyaplus.com.ar/" target="_blank" rel="noopener noreferrer">Tienda (Argentina) <span aria-hidden="true">↗</span></a>
+        <!-- SELECTOR DE NIVELES: cada nivel es un botón; los datos de cada ficha están en los <template> de abajo -->
+        <div class="niveles reveal">
+          <div class="niveles__lista" role="tablist" aria-label="Niveles">
+            <button class="nivel-btn" type="button" role="tab" id="tab-nivel-1" aria-controls="nivel-panel" aria-selected="false" data-nivel="1">
+              <span class="nivel-btn__num">1</span>
+              <span class="nivel-btn__texto"><strong>Todavía no empecé</strong><span>Tengo mi propio emprendimiento, pero aún no tengo presencia digital.</span></span>
+            </button>
+            <button class="nivel-btn" type="button" role="tab" id="tab-nivel-2" aria-controls="nivel-panel" aria-selected="true" data-nivel="2">
+              <span class="nivel-btn__num">2</span>
+              <span class="nivel-btn__texto"><strong>Ya estoy comunicando</strong><span>Abrí algunos canales digitales, pero no sé si realmente conectan con mi audiencia.</span></span>
+            </button>
+            <button class="nivel-btn" type="button" role="tab" id="tab-nivel-3" aria-controls="nivel-panel" aria-selected="false" data-nivel="3">
+              <span class="nivel-btn__num">3</span>
+              <span class="nivel-btn__texto"><strong>¡Tengo comunidad!</strong><span>Armé una comunidad en redes, pero todavía no vendí nada por ahí.</span></span>
+            </button>
+            <button class="nivel-btn" type="button" role="tab" id="tab-nivel-4" aria-controls="nivel-panel" aria-selected="false" data-nivel="4">
+              <span class="nivel-btn__num">4</span>
+              <span class="nivel-btn__texto"><strong>Vendo con marketing digital</strong><span>Tengo redes, web o tienda. Quiero vender más o delegar mi comunicación.</span></span>
+            </button>
           </div>
+
+          <article class="nivel-panel" id="nivel-panel" role="tabpanel" aria-labelledby="tab-nivel-2" aria-live="polite">
+            <div class="nivel-panel__top">
+              <span>Nivel <span data-campo="n">2</span> de 4</span>
+              <span class="nivel-panel__xp" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <h3 data-campo="meta">Que tu contenido tenga dirección</h3>
+            <p data-campo="intro">Revisamos lo que ya publicaste, vemos qué funciona y armamos un plan para dejar de improvisar.</p>
+            <p class="nivel-panel__sub">Qué hacemos juntos</p>
+            <ul data-campo="items">
+              <li>Diagnóstico de tus canales y tu contenido</li>
+              <li>Ajustamos tu mensaje y tus temas fijos</li>
+              <li>Te llevás un calendario de contenido para un mes</li>
+            </ul>
+            <div class="nivel-panel__datos">
+              <div><span>Formato</span><strong data-campo="formato">Diagnóstico + plan</strong></div>
+              <div><span>Precio</span><strong data-campo="precio">USD 60</strong><small>Se abona por adelantado.</small></div>
+            </div>
+            <a class="nivel-panel__cta" href="#contacto" id="nivel-cta">Contactar para el nivel <span data-campo="n">2</span></a>
+          </article>
         </div>
+
+        
+        <template id="nivel-1-datos">
+          <h3 data-campo="meta">Salir a jugar con un mensaje claro</h3>
+          <p data-campo="intro">Antes de abrir redes, definimos qué contás y a quién, para que el primer posteo ya diga algo.</p>
+          <ul data-campo="items"><li>Definimos qué vendés, a quién y por qué te eligen</li><li>Escribimos tu mensaje base y tu bio</li><li>Elegimos uno o dos canales para arrancar</li></ul>
+          <strong data-campo="formato">Sesión de arranque + guía</strong>
+          <strong data-campo="precio">USD 45</strong>
+        </template>
+        <template id="nivel-2-datos">
+          <h3 data-campo="meta">Que tu contenido tenga dirección</h3>
+          <p data-campo="intro">Revisamos lo que ya publicaste, vemos qué funciona y armamos un plan para dejar de improvisar.</p>
+          <ul data-campo="items"><li>Diagnóstico de tus canales y tu contenido</li><li>Ajustamos tu mensaje y tus temas fijos</li><li>Te llevás un calendario de contenido para un mes</li></ul>
+          <strong data-campo="formato">Diagnóstico + plan</strong>
+          <strong data-campo="precio">USD 60</strong>
+        </template>
+        <template id="nivel-3-datos">
+          <h3 data-campo="meta">Pasar de seguidores a clientes</h3>
+          <p data-campo="intro">Tu comunidad ya confía en vos. Diseñamos el camino para que esa confianza termine en una venta.</p>
+          <ul data-campo="items"><li>Encontramos el puente entre tu contenido y tu oferta</li><li>Armamos una oferta clara y su recorrido de venta</li><li>Te acompaño en el lanzamiento</li></ul>
+          <strong data-campo="formato">Acompañamiento mensual</strong>
+          <strong data-campo="precio">USD 180 al mes</strong>
+        </template>
+        <template id="nivel-4-datos">
+          <h3 data-campo="meta">Escalar sin hacerlo todo vos</h3>
+          <p data-campo="intro">Tomamos la comunicación como un sistema: estrategia, producción y números que se revisan cada mes.</p>
+          <ul data-campo="items"><li>Estrategia trimestral con objetivos medibles</li><li>Gestión de contenido y campañas</li><li>Reporte mensual con próximos pasos</li></ul>
+          <strong data-campo="formato">Gestión mensual</strong>
+          <strong data-campo="precio">A definir, según lo que necesites</strong>
+        </template>
 
       </div>
     </section>
@@ -190,7 +243,7 @@ src="https://www.facebook.com/tr?id=1059176507182717&ev=PageView&noscript=1"
 </h2>
 
       <p class="contact-stage__description">
-        Contame qué vendés, cuáles son tus objetivos y agendamos una llamada para:
+        Contame qué vendés y cuáles son tus objetivos. Te escribo por correo para coordinar una sesión de una hora en la que vamos a:
         <br>
 
         <ul style="list-style: none; padding-left: 0;">
@@ -200,10 +253,28 @@ src="https://www.facebook.com/tr?id=1059176507182717&ev=PageView&noscript=1"
           <li>💡 Armar un plan de acción</li>
         </ul>
       </p>
+
+      <!-- Cómo se trabaja y se paga (antes era el cuadro "Podés contactarme desde cualquier lugar") -->
+      <div class="contact-stage__pago">
+        <h3>Trabajo con clientes de cualquier país</h3>
+        <p>Acepto transferencia bancaria, Wise, Global 66 o cripto.</p>
+       <!-- <p class="contact-stage__tienda">¿Estás en Argentina? También podés comprar en la <a href="https://1up.emprendeyaplus.com.ar/" target="_blank" rel="noopener noreferrer">tienda online<span aria-hidden="true"> ↗</span></a>.</p> -->
+      </div>
     </div>
 
 
     <form id="contact-form" class="contact-stage__form">
+
+      <div class="contact-stage__field">
+        <label for="level">Tu nivel</label>
+        <select id="level" name="level">
+          <option value="">No lo sé todavía</option>
+          <option value="1">Nivel 1: Todavía no empecé</option>
+          <option value="2">Nivel 2: Ya estoy comunicando</option>
+          <option value="3">Nivel 3: ¡Tengo comunidad!</option>
+          <option value="4">Nivel 4: Vendo con marketing digital</option>
+        </select>
+      </div>
 
       <div class="contact-stage__fields">
         <div class="contact-stage__field">
@@ -253,17 +324,13 @@ src="https://www.facebook.com/tr?id=1059176507182717&ev=PageView&noscript=1"
         ></textarea>
       </div>
 
-      <p class="contact-stage__hint">
-        No hace falta que sepas tu nivel, contame con tus palabras y con el mayor detalle posible.
-      </p>
 
       <button
         id="form-button"
         class="contact-stage__submit"
         type="submit">
 
-        Enviar mensaje
-        <span aria-hidden="true">→</span>
+        Contactar
       </button>
 
       <p

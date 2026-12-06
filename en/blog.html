@@ -1,34 +1,456 @@
-<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blog de estrategia, contenido y comunicación | 1UP</title><meta name="description" content="Ideas prácticas de comunicación para emprendedores de servicios."><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="..styles.css"><link rel="stylesheet" href="blog.css"></head><body class="bp-page">
-    <link rel="icon" type="image/x-icon" href="../favicon_io/favicon-32x32.png">
-    
-    <header class="site-header">
+<!doctype html>
+<html lang="en">
 
-<nav aria-label="Navegación principal" class="nav container">
-<a aria-label="1UP, volver al inicio" class="logo" href="index.html#inicio">
-<img alt="1UP" src="logo1up.png"/>
-</a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<button aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" type="button"><span></span><span></span></button>
-<div class="nav-menu" id="nav-menu">
-<a href="index.html#servicios">Servicios</a>
-<a href="index.html#metodo">Método</a>
-<a href="index.html#resultados">Resultados</a>
-<a aria-current="page" href="blog.html">Blog</a>
-<a class="nav-cta" href="#contacto">Iniciar misión <span>↗</span></a>
+  <title>Blog on strategy, content and communication | 1UP</title>
+
+  <meta
+    name="description"
+    content="Practical communication ideas for entrepreneurs."
+  >
+
+  <!-- Fonts -->
+
+  <link rel="icon" type="image/x-icon" href="/favicon_io/favicon-32x32.png">
+
+  <link
+    href="https://fonts.googleapis.com"
+    rel="preconnect"
+  >
+
+  <link
+    href="https://fonts.gstatic.com"
+    rel="preconnect"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+  >
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <link rel="stylesheet" href="../suscripcion.css">
+</head>
+
+<body class="bp-page">
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <nav
+      class="nav container"
+      aria-label="Main navigation"
+    >
+
+      <a
+        class="logo"
+        href="index.html#inicio"
+        aria-label="1UP, back to home"
+      >
+        <img src="../logo1up.png" alt="1UP">
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+        aria-label="Open menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+
+        <a href="index.html#quepasa">WHAT'S UP?</a>
+
+        <a href="index.html#niveles">What's your level?</a>
+
+        <a href="blog.html" aria-current="page">
+          Blog
+        </a>
+
+        <a href="resources.html">Resources</a>
+
+        <a href="about-us.html">Who am I?</a>
+
+        <a class="nav-cta" href="index.html#contacto">
+          CONTACT <span aria-hidden="true">↗</span>
+        </a>
+
+        <a class="lang-switch" href="../blog.html" lang="es" hreflang="es">ES</a>
+
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- Blog header -->
+    <section class="bp-hero">
+      <div class="container">
+
+        <p class="eyebrow light">
+          The 1UP blog
+        </p>
+
+        <h1>
+          Ideas for your<br>
+          <span class="accent1">next level.</span>
+        </h1>
+
+        <p class="lead">
+          Reflections, ideas, interesting facts and practical tips for an era of digital communication in full expansion (and revolution).
+        </p>
+
+      </div>
+    </section>
+
+    <section
+  class="container bp-list"
+  aria-labelledby="bp-list-title"
+>
+
+  <div class="bp-list-heading">
+    <h2 id="bp-list-title">
+      Latest posts
+    </h2>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="bp-tools">
+    <div class="bp-tools__search" role="search">
+      <label for="bp-buscar">Search the blog</label>
+      <div class="bp-tools__field">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="bp-buscar" type="search" placeholder="E.g. hook, AI, Instagram" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="bp-tools__temas">
+      <p id="bp-temas-label">Topics</p>
+      <div class="bp-chips" role="group" aria-labelledby="bp-temas-label">
+        <button class="bp-chip" type="button" data-tema="" aria-pressed="true">All</button>
+        <button class="bp-chip" type="button" data-tema="ideas" aria-pressed="false">Ideas</button>
+        <button class="bp-chip" type="button" data-tema="reflections" aria-pressed="false">Reflections</button>
+      </div>
+    </div>
+
+    <p class="bp-tools__populares">
+      Popular searches:
+      <button class="bp-sugerencia" type="button">hook</button>
+      <button class="bp-sugerencia" type="button">engagement</button>
+      <button class="bp-sugerencia" type="button">AI</button>
+      <button class="bp-sugerencia" type="button">sell</button>
+    </p>
+
+    <p id="bp-resultado" class="bp-tools__resultado" role="status" aria-live="polite"></p>
+  </div>
+
+  <!-- FEATURED POST -->
+
+  <article class="bp-featured" data-tema="ideas" data-keywords="glossary dictionary terms words digital marketing social media sell hook engagement funnel algorithm reach ads advertising bio branding brand cta call to action carousel community conversion copy dm direct message feed hashtag impressions insights stats metrics lead magnet niche organic content pillars reel retention seo storytelling trend ugc viral">
+
+    <a
+      href="blog6-social-media-glossary.html"
+      class="bp-featured-link"
+    >
+
+      <div
+        class="bp-featured-cover"
+        style="background-image:url('/conceptos-mkt.jpg');"
+      ></div>
+
+      <div class="bp-featured-content">
+
+        <p class="bp-category">
+          Featured
+        </p>
+
+        <h2>
+          Social media dictionary: the words you keep hearing that nobody explains 📖
+        </h2>
+
+        <p>
+          Hook, engagement, funnel and more: the marketing terms used most on social media today, from A to Z and in plain words.
+        </p>
+
+        <span class="bp-read">
+          December 7, 2026 | Read post ↗
+        </span>
+
+      </div>
+
+    </a>
+
+  </article>
+
+  <!-- GRID -->
+
+  <div class="bp-grid">
+
+    <article class="bp-card" data-tema="reflections" data-keywords="trends news search seo keywords ai artificial intelligence authenticity human comments reply dm conversation tiktok linkedin instagram">
+      <a class="bp-card-link" href="blog5-digital-trends.html">
+        <div class="bp-cover" style="background-image:url('../blog 5.png');"></div>
+        <div class="bp-card-body">
+          <p class="bp-category">Reflections</p>
+          <h2>The latest news in the digital world 👀</h2>
+          <p class="bp-excerpt">The feed is fuller and more automated than ever. That's exactly why the human, searchable brand that talks with people stands out.</p>
+          <span class="bp-read">December 2, 2026</span>
+        </div>
+      </a>
+    </article>
+
+    <article class="bp-card" data-tema="reflections" data-keywords="show yourself sell sales face person authenticity personal brand time tools chatgpt claude capcut canva video carousel content">
+      <a class="bp-card-link" href="blog4-are-you-showing-what-you-sell.html">
+        <div class="bp-cover" style="background-image:url('../mostrandose.png');"></div>
+        <div class="bp-card-body">
+          <p class="bp-category">Reflections</p>
+          <h2>Are you showing what you sell?</h2>
+          <p class="bp-excerpt">People don't just buy what you sell, they buy you: the real person behind the brand.</p>
+          <span class="bp-read">November 26, 2026</span>
+        </div>
+      </a>
+    </article>
+
+        <article class="bp-card" data-tema="reflections" data-keywords="nostalgia retro vintage 80s 90s brands campaigns sony walkman prada emotions fans clients">
+
+      <a
+        class="bp-card-link"
+        href="blog3-brands-and-nostalgia.html"
+      >
+
+        <div
+          class="bp-cover"
+          style="background-image:url('../marcas-nostalgia.png');"
+        ></div>
+
+        <div class="bp-card-body">
+
+          <p class="bp-category">
+            Reflections
+          </p>
+
+          <h2>
+          Appealing to nostalgia 🥹
+          </h2>
+
+          <p class="bp-excerpt">
+More and more brands are joining the retro wave and appealing to their fans' and clients' nostalgia. </p>
+
+          <span class="bp-read">
+            November 20, 2026
+          </span>
+
+        </div>
+
+      </a>
+
+    </article>
+
+    <article class="bp-card" data-tema="reflections" data-keywords="ai artificial intelligence chatgpt copilot history tools paid free texts images copies">
+
+      <a
+        class="bp-card-link"
+        href="blog2-ai-is-putting-you-on-the-spot.html"
+      >
+
+        <div
+          class="bp-cover"
+          style="background-image:url('../chat2022.png');"
+        ></div>
+
+        <div class="bp-card-body">
+
+          <p class="bp-category">
+            Reflections
+          </p>
+
+          <h2>
+            AI is putting you on the spot 😥
+          </h2>
+
+          <p class="bp-excerpt">
+            We may think AI is only a few years old,
+            but its story began much earlier.
+          </p>
+
+          <span class="bp-read">
+            November 14, 2026
+          </span>
+
+        </div>
+
+      </a>
+
+    </article>
+
+    <article class="bp-card" data-tema="ideas" data-keywords="start begin where to start ideas brainstorming entrepreneur business communicate beginners brand name">
+
+      <a
+        class="bp-card-link"
+        href="blog1-where-to-start.html"
+      >
+
+        <div
+          class="bp-cover"
+          style="background-image:url('../brainstorming.png');"
+        ></div>
+
+        <div class="bp-card-body">
+
+          <p class="bp-category">
+            Ideas
+          </p>
+
+          <h2>
+            S.O.S.! I don't know where to start 😱
+          </h2>
+
+          <p class="bp-excerpt">
+            Three simple ideas to start communicating what you do.
+          </p>
+
+          <span class="bp-read">
+            November 11, 2026
+          </span>
+
+        </div>
+
+      </a>
+
+    </article>
+
+  </div>
+<div id="bp-vacio" class="bp-vacio" hidden>
+  <p><strong>No posts match that search.</strong> Try another word or see all posts.</p>
+  <button id="bp-limpiar" class="bp-chip" type="button">See all posts</button>
 </div>
-</nav>
-</header>
-<main><section class="bp-hero"><div class="container"><p class="eyebrow light">Save point · 1UP's blog</p><h1>Ideas for your<br><span class="accent1">next level.</span></h1><p class="lead">Estrategia, contenido y comunicación para avanzar con tu marca sin jugar a ciegas.</p></div></section><section class="container bp-list" aria-labelledby="bp-list-title"><div class="bp-list-heading"><h2 id="bp-list-title">Últimas publicaciones</h2><p>Elegí una idea y empezá por ahí.</p></div><div class="bp-grid"><article class="bp-card"><a class="bp-card-link" href="blog-mensaje-claro.html"><div class="bp-cover bp-cover--lime" aria-hidden="true"><span class="bp-symbol">!</span><span class="bp-stamp">1UP / SAVE POINT</span></div><div class="bp-card-body"><p class="bp-category">Comunicación</p><h2>¿Tu mensaje explica lo que hacés o deja más preguntas?</h2><p class="bp-excerpt">Un ejercicio para presentar tu servicio, tu público y el valor de tu trabajo con más claridad.</p><span class="bp-read">Leer artículo <span aria-hidden="true">↗</span></span></div></a></article><article class="bp-card"><a class="bp-card-link" href="blog-ideas-de-contenido.html"><div class="bp-cover bp-cover--lav" aria-hidden="true"><span class="bp-symbol">+</span><span class="bp-stamp">1UP / SAVE POINT</span></div><div class="bp-card-body"><p class="bp-category">Contenido</p><h2>¿No sabés qué publicar? Empezá por las preguntas.</h2><p class="bp-excerpt">Transformá las dudas que recibís sobre tu servicio en ideas para tus próximas publicaciones.</p><span class="bp-read">Leer artículo <span aria-hidden="true">↗</span></span></div></a></article><article class="bp-card"><a class="bp-card-link" href="blog-elegir-redes-sociales.html"><div class="bp-cover bp-cover--coral" aria-hidden="true"><span class="bp-symbol">↑</span><span class="bp-stamp">1UP / SAVE POINT</span></div><div class="bp-card-body"><p class="bp-category">Estrategia</p><h2>Antes de abrir otra red, definí tu próxima misión.</h2><p class="bp-excerpt">Tres preguntas para decidir dónde poner tu tiempo y qué querés conseguir con tu comunicación.</p><span class="bp-read">Leer artículo <span aria-hidden="true">↗</span></span></div></a></article></div></section><section class="contact section" id="contacto"><div class="container contact-grid"><div class="contact-copy"><p class="eyebrow light">Misión disponible</p>
-<h2>¿Lista/o para que tu comunicación <span class="accent2">juegue a tu favor?</span> </h2><p>Contame en detalle qué estás construyendo y qué te gustaría mejorar. Te responderé lo antes posible para agendar una reunión<noframes></noframes>.</p><div class="contact-badges"><span>✦ Respuesta personal</span><span>✦ Sin fórmulas genéricas</span></div></div>
-<form class="contact-form" id="contact-form" novalidate=""><label>Nombre<input id="name" name="name" placeholder="¿Cómo te llamás?" required="" type="text"/></label><label>Email<input id="email" name="email" placeholder="tu@email.com" required="" type="email"/></label><label class="wide">CONTAME en qué nivel estás<textarea id="message" name="message" placeholder="Qué hacés, qué te gustaría mejorar y qué necesitás ahora..." required=""></textarea></label><button class="button primary" id="form-button" type="submit">Enviar mensaje <span>→</span></button><p aria-live="polite" class="form-status" id="form-status"></p></form>
-</div></section>
 
-</main><footer><div class="container footer-row"><a aria-label="1UP, volver al inicio" class="logo" href="index.html#inicio">
-<img alt="1UP" src="logo1up.png"/>
-</a><p>Comunicación para negocios con algo valioso que decir.</p><p>© <span id="year"></span> 1UP</p></div></footer>
+<div class="blog-more">
 
-<script src="..blog.js"></script>
-<script src="formulario-blog.js"></script>
+  <button
+    id="showMoreBtn"
+    class="button primary"
+    type="button"
+  >
+    SEE MORE POSTS
+  </button>
+
+</div>
+</section>
+
+
+  </main>
+
+  <!-- SUBSCRIPTION BAND -->
+  <section class="sub-band" id="suscripcion" aria-labelledby="sub-band-title">
+    <div class="container sub-band__inner">
+
+      <div class="sub-band__text">
+        <p class="eyebrow light"><span class="status-dot"></span>The 1UP list</p>
+        <h2 id="sub-band-title">Liked it? Don't miss the next one.</h2>
+        <p>Leave your email and get every new post, plus resources and templates to communicate your business. No spam.</p>
+      </div>
+
+      <form id="sub-form" class="sub-band__form" novalidate>
+        <div class="sub-band__row">
+          <label class="sr-only" for="sub-name">Your name</label>
+          <input id="sub-name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+          <label class="sr-only" for="sub-email">Your email</label>
+          <input id="sub-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required />
+        </div>
+        <button id="sub-button" class="sub-band__btn" type="submit">Subscribe <span aria-hidden="true">→</span></button>
+
+        <!-- anti-spam honeypot: invisible to people -->
+        <div class="sub-hp" aria-hidden="true">
+          <label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p class="sub-band__fine">By subscribing you agree to receive emails from 1UP. You can unsubscribe anytime.</p>
+        <p id="sub-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer blog-footer">
+    <div class="container footer-row">
+
+      <a
+        class="logo"
+        href="index.html#inicio"
+        aria-label="1UP, back to home"
+      >
+        <img src="../logo2.png" alt="1UP">
+      </a>
+
+      <p class="footer-description">
+        Communication for businesses with something valuable to say.
+      </p>
+
+      <div
+        class="footer-socials"
+        role="group"
+        aria-label="Social media"
+      >
+
+        <a
+          href="https://www.facebook.com/1up.myc/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="1UP on Facebook"
+        >
+          <i class="bi bi-facebook" aria-hidden="true"></i>
+        </a>
+
+
+        <a
+          href="https://www.instagram.com/1up.myc/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="1UP on Instagram"
+        >
+          <i class="bi bi-instagram" aria-hidden="true"></i>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/company/1up.myc/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="1UP on LinkedIn"
+        >
+          <i class="bi bi-linkedin" aria-hidden="true"></i>
+        </a>
+
+      </div>
+
+      <p class="footer-legal">
+        1UP® is a registered trademark ·
+        <span id="year"></span>
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- Blog script -->
+  <script src="../blog.js"></script>
+  <script src="../formulario-suscripcion.js"></script>
+
 </body>
 </html>

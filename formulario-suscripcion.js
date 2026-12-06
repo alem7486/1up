@@ -16,6 +16,17 @@
   const form = document.getElementById('sub-form');
   if (!form) return;
 
+  // Textos según el idioma de la página
+  const T = document.documentElement.lang === 'en' ? {
+    listo: 'All set, thanks!', nombre: 'Please enter your name.', correo: 'Please enter a valid email.',
+    consentimiento: 'I need your confirmation to be able to email you.', sinConectar: "The form isn't connected yet.",
+    enviando: 'Sending...', bienvenida: 'Welcome to the game! Thanks for joining. 🎮', error: "The subscription couldn't be completed. Please try again in a moment."
+  } : {
+    listo: '¡Listo, gracias!', nombre: 'Por favor, escribí tu nombre.', correo: 'Por favor, escribí un correo válido.',
+    consentimiento: 'Necesito tu confirmación para poder escribirte.', sinConectar: 'El formulario todavía no está conectado.',
+    enviando: 'Enviando...', bienvenida: '¡Bienvenida/o a la partida! Gracias por sumarte. 🎮', error: 'No se pudo completar la suscripción. Probá de nuevo en un momento.'
+  };
+
   const button  = document.getElementById('sub-button');
   const status  = document.getElementById('sub-status');
   const email   = form.querySelector('[name="email"]');
@@ -36,28 +47,28 @@
     email.value = email.value.trim();
 
     // Anti-spam: si el honeypot viene lleno, cortamos en silencio.
-    if (honey && honey.value) { setStatus('¡Listo, gracias!', 'success'); form.reset(); return; }
+    if (honey && honey.value) { setStatus(T.listo, 'success'); form.reset(); return; }
 
     if (name && !name.value) {
-      setStatus('Por favor, escribí tu nombre.', 'error');
+      setStatus(T.nombre, 'error');
       name.focus(); return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value)) {
-      setStatus('Por favor, escribí un correo válido.', 'error');
+      setStatus(T.correo, 'error');
       email.focus(); return;
     }
     if (consent && !consent.checked) {
-      setStatus('Necesito tu confirmación para poder escribirte.', 'error');
+      setStatus(T.consentimiento, 'error');
       consent.focus(); return;
     }
     if (!SUBSCRIBE_URL) {
-      setStatus('El formulario todavía no está conectado.', 'error');
+      setStatus(T.sinConectar, 'error');
       return;
     }
 
     const original = button.innerHTML;
     button.disabled = true;
-    button.textContent = 'Enviando...';
+    button.textContent = T.enviando;
     setStatus('');
 
     const params = new URLSearchParams();
@@ -72,11 +83,11 @@
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params.toString()
       });
-      setStatus('¡Bienvenida/o a la partida! Gracias por sumarte. 🎮', 'success');
+      setStatus(T.bienvenida, 'success');
       form.reset();
       if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Newsletter 1UP' });
     } catch (error) {
-      setStatus('No se pudo completar la suscripción. Probá de nuevo en un momento.', 'error');
+      setStatus(T.error, 'error');
       console.error('Suscripción 1UP:', error);
     } finally {
       button.disabled = false;

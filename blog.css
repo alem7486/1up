@@ -274,3 +274,34 @@
   justify-content:center;
   margin-top:40px;
 }
+/* ===== Glosario (blog6) ===== */
+.glosario-indice{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px}
+.glosario-indice a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:2px solid var(--ink);font:500 1rem var(--mono);color:var(--ink);text-decoration:none}
+.glosario-indice a:hover{background:var(--lime)}
+.glosario-indice a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.glosario-letra{scroll-margin-top:100px;margin-top:50px;padding-bottom:8px;border-bottom:2px solid var(--ink);font-family:var(--mono)}
+.glosario{margin:0}
+.glosario dt{scroll-margin-top:100px;margin-top:22px;font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
+.glosario dd{margin:4px 0 0}
+
+/* ===== Buscador y temas del blog ===== */
+.bp-tools{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;margin:-10px 0 40px;padding:24px;background:var(--white);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.bp-tools__search{flex:1 1 320px;min-width:0}
+.bp-tools label,.bp-tools__temas>p{display:block;margin:0 0 8px;font:500 .85rem var(--mono);color:var(--ink)}
+.bp-tools__field{position:relative}
+.bp-tools__field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink)}
+.bp-tools__field input{width:100%;min-height:48px;padding:0 14px 0 44px;box-sizing:border-box;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:1rem var(--sans)}
+.bp-tools__field input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.bp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bp-chip{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font:500 .9rem var(--mono);cursor:pointer}
+.bp-chip:hover{background:#e8e6ff}
+.bp-chip[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.bp-chip:focus-visible,.bp-sugerencia:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.bp-tools__populares{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:.95rem}
+.bp-sugerencia{min-height:36px;padding:0 12px;border:1.5px solid rgba(17,27,69,.35);background:transparent;color:var(--ink);font:.9rem var(--mono);cursor:pointer}
+.bp-sugerencia:hover{border-color:var(--ink);background:var(--lime)}
+.bp-tools__resultado{flex-basis:100%;margin:0;font:.85rem var(--mono)}
+.bp-tools__resultado:empty{display:none}
+.bp-vacio{margin:10px 0 30px;padding:28px;border:2px dashed var(--ink);text-align:center}
+.bp-vacio p{margin:0 0 16px}
+@media(max-width:600px){.bp-tools{padding:18px;margin-top:0}}

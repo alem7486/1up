@@ -101,7 +101,7 @@
 
         <a
           class="lang-switch"
-          href="en/index.html"
+          href="en/blog.html"
           lang="en"
           hreflang="en"
         >
@@ -147,18 +147,48 @@
     </h2>
   </div>
 
-  <!-- ARTÍCULO DESTACADO -->
+  <!-- BUSCADOR -->
+  <div class="bp-tools">
+    <div class="bp-tools__search" role="search">
+      <label for="bp-buscar">Buscar en el blog</label>
+      <div class="bp-tools__field">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="bp-buscar" type="search" placeholder="Ej.: hook, IA, Instagram" autocomplete="off">
+      </div>
+    </div>
 
-  <article class="bp-featured">
+    <div class="bp-tools__temas">
+      <p id="bp-temas-label">Temas</p>
+      <div class="bp-chips" role="group" aria-labelledby="bp-temas-label">
+        <button class="bp-chip" type="button" data-tema="" aria-pressed="true">Todos</button>
+        <button class="bp-chip" type="button" data-tema="ideas" aria-pressed="false">Ideas</button>
+        <button class="bp-chip" type="button" data-tema="reflexiones" aria-pressed="false">Reflexiones</button>
+      </div>
+    </div>
+
+    <p class="bp-tools__populares">
+      Lo más buscado:
+      <button class="bp-sugerencia" type="button">hook</button>
+      <button class="bp-sugerencia" type="button">engagement</button>
+      <button class="bp-sugerencia" type="button">IA</button>
+      <button class="bp-sugerencia" type="button">vender</button>
+    </p>
+
+    <p id="bp-resultado" class="bp-tools__resultado" role="status" aria-live="polite"></p>
+  </div>
+
+  <!-- ART DESTACADO -->
+
+  <article class="bp-featured" data-tema="ideas" data-keywords="glosario diccionario términos palabras marketing digital redes sociales vender hook gancho engagement funnel embudo algoritmo alcance ads pauta publicidad bio branding marca cta call to action carrusel comunidad conversión copy dm mensaje directo feed hashtag impresiones insights estadísticas métricas lead magnet nicho orgánico pilares de contenido reel retención seo storytelling tendencia trend ugc viral">
 
     <a
-      href="blog5-tendencias_novdic.html"
+      href="blog6-glosario-redes.html"
       class="bp-featured-link"
     >
 
       <div
         class="bp-featured-cover"
-        style="background-image:url('blog 5.png');"
+        style="background-image:url('/conceptos-mkt.jpg');"
       ></div>
 
       <div class="bp-featured-content">
@@ -168,15 +198,15 @@
         </p>
 
         <h2>
-          Las últimas novedades en el mundo digital 👀
+          Diccionario de redes: las palabras que escuchás y nadie te explica 📖
         </h2>
 
         <p>
-          El feed está más lleno y automático que nunca. Justo por eso, la marca humana, buscable y que conversa es la que se destaca. Te traigo cuatro señales.
+          Hook, engagement, funnel y más: los términos de marketing que más se usan hoy en redes, de la A a la Z y en palabras simples.
         </p>
 
         <span class="bp-read">
-          2 de diciembre de 2026 | Leer artículo ↗
+          7 de diciembre de 2026 | Leer artículo ↗
         </span>
 
       </div>
@@ -189,7 +219,19 @@
 
   <div class="bp-grid">
 
-    <article class="bp-card">
+    <article class="bp-card" data-tema="reflexiones" data-keywords="tendencias novedades noticias buscador búsqueda seo palabras clave ia inteligencia artificial autenticidad humano comentarios responder dm conversación tiktok linkedin instagram">
+      <a class="bp-card-link" href="blog5-tendencias_novdic.html">
+        <div class="bp-cover" style="background-image:url('blog 5.png');"></div>
+        <div class="bp-card-body">
+          <p class="bp-category">Reflexiones</p>
+          <h2>Las últimas novedades en el mundo digital 👀</h2>
+          <p class="bp-excerpt">El feed está más lleno y automático que nunca. Justo por eso, la marca humana, buscable y que conversa es la que se destaca.</p>
+          <span class="bp-read">2 de diciembre de 2026</span>
+        </div>
+      </a>
+    </article>
+
+    <article class="bp-card" data-tema="reflexiones" data-keywords="mostrarte vender ventas cara persona autenticidad marca personal tiempo herramientas chatgpt claude capcut canva video carrusel contenido">
       <a class="bp-card-link" href="blog4-mostrando-lo-que-vendes.html">
         <div class="bp-cover" style="background-image:url('mostrandose.png');"></div>
         <div class="bp-card-body">
@@ -201,7 +243,7 @@
       </a>
     </article>
 
-        <article class="bp-card">
+        <article class="bp-card" data-tema="reflexiones" data-keywords="nostalgia retro vintage 80 90 marcas campañas sony walkman prada emociones fans clientes">
 
       <a
         class="bp-card-link"
@@ -236,7 +278,7 @@ Ya son varias las marcas que se suman a la onda retro y apelan a la nostalgia de
 
     </article>
 
-    <article class="bp-card">
+    <article class="bp-card" data-tema="reflexiones" data-keywords="ia inteligencia artificial chatgpt copilot historia herramientas pagas gratis textos imágenes copies">
 
       <a
         class="bp-card-link"
@@ -273,7 +315,7 @@ Ya son varias las marcas que se suman a la onda retro y apelan a la nostalgia de
 
     </article>
 
-    <article class="bp-card">
+    <article class="bp-card" data-tema="ideas" data-keywords="empezar comenzar arrancar por dónde empiezo ideas lluvia de ideas emprender emprendimiento comunicar principiantes">
 
       <a
         class="bp-card-link"
@@ -310,6 +352,11 @@ Ya son varias las marcas que se suman a la onda retro y apelan a la nostalgia de
     </article>
 
   </div>
+<div id="bp-vacio" class="bp-vacio" hidden>
+  <p><strong>No encontré artículos con esa búsqueda.</strong> Probá con otra palabra o mirá todos los artículos.</p>
+  <button id="bp-limpiar" class="bp-chip" type="button">Ver todos los artículos</button>
+</div>
+
 <div class="blog-more">
 
   <button

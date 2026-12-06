@@ -426,3 +426,72 @@ h1,h2,h3,p{margin-top:0}h1{max-width:790px;margin-bottom:25px;font-size:clamp(3.
 .pais-aviso__secundario{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .pais-aviso .button{background:var(--lime);color:var(--ink);border:1px solid var(--ink)}
 .pais-aviso .pais-aviso__secundario{background:transparent}
+
+/* ===== SELECTOR DE NIVELES ===== */
+.niveles{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;margin-top:56px}
+.niveles__lista{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.nivel-btn{display:flex;gap:18px;align-items:flex-start;width:100%;padding:20px 22px;text-align:left;cursor:pointer;background:var(--white);color:var(--ink);border:2px solid var(--ink);font:inherit;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.nivel-btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.nivel-btn[aria-selected="true"]{background:var(--ink);color:var(--white);transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--lime)}
+.nivel-btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.nivel-btn__num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#e8e6ff;border:2px solid var(--ink);font:500 1.1rem var(--mono)}
+.nivel-btn[aria-selected="true"] .nivel-btn__num{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.nivel-btn__texto{display:flex;flex-direction:column;gap:4px}
+.nivel-btn__texto strong{font-size:1.25rem;letter-spacing:-.03em;line-height:1.2}
+.nivel-btn__texto span{font-size:.95rem;line-height:1.45;opacity:.85}
+
+.nivel-panel{flex:1.15 1 440px;min-width:0;padding:36px;background:var(--paper);border:2px solid var(--ink);box-shadow:10px 10px 0 var(--coral)}
+.nivel-panel__top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1.5px solid var(--line);font:.875rem var(--mono)}
+.nivel-panel__xp{display:flex;gap:5px}
+.nivel-panel__xp i{display:block;width:24px;height:12px;border:2px solid var(--ink)}
+.nivel-panel[data-nivel="1"] .nivel-panel__xp i:nth-child(-n+1),
+.nivel-panel[data-nivel="2"] .nivel-panel__xp i:nth-child(-n+2),
+.nivel-panel[data-nivel="3"] .nivel-panel__xp i:nth-child(-n+3),
+.nivel-panel[data-nivel="4"] .nivel-panel__xp i{background:var(--coral)}
+.nivel-panel h3{margin:24px 0 8px;font-size:clamp(1.7rem,3vw,2.15rem);line-height:1.08;letter-spacing:-.045em}
+.nivel-panel>p[data-campo="intro"]{margin:0 0 28px;font-size:1.06rem}
+.nivel-panel__sub{margin:0 0 12px;font-weight:700}
+.nivel-panel ul{margin:0 0 28px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.nivel-panel li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
+.nivel-panel li:before{content:"";flex:none;width:12px;height:12px;margin-top:5px;background:var(--lime);border:2px solid var(--ink)}
+.nivel-panel__datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.nivel-panel__datos div{padding:14px 16px;border:1.5px solid rgba(17,27,69,.25)}
+.nivel-panel__datos span{display:block;margin-bottom:4px;font:.8rem var(--mono)}
+.nivel-panel__datos strong{font-weight:500}
+.nivel-panel__cta{display:inline-block;padding:15px 26px;line-height:1.4;background:var(--lime);color:var(--deep);border:2px solid var(--deep);box-shadow:5px 5px 0 var(--deep);font:500 .95rem var(--mono);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.nivel-panel__cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--deep)}
+.nivel-panel__cta:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+@media(max-width:800px){
+  .niveles{gap:28px;margin-top:40px}
+  .nivel-panel{padding:24px}
+  .nivel-panel__datos{grid-template-columns:1fr}
+  .nivel-panel__cta{width:100%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .nivel-btn,.nivel-panel__cta{transition:none}
+  .nivel-btn[aria-selected="true"],.nivel-btn:hover,.nivel-panel__cta:hover{transform:none}
+}
+
+/* ===== Contacto: cómo se trabaja y se paga ===== */
+#contacto .contact-stage__pago{max-width:46ch;margin-top:32px;padding-top:24px;border-top:2px solid var(--deep,#0c1233)}
+#contacto .contact-stage__pago h3{margin:0 0 8px;font-size:1.3rem;letter-spacing:-.03em;color:var(--deep,#0c1233)}
+#contacto .contact-stage__pago p{margin:0 0 12px;font-size:1rem;line-height:1.55}
+#contacto .contact-stage__tienda a{color:var(--deep,#0c1233);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#contacto .contact-stage__tienda a:hover{text-decoration-thickness:2px}
+#contacto .contact-stage__tienda a:focus-visible{outline:3px solid var(--deep,#0c1233);outline-offset:3px}
+.nivel-panel__datos small{display:block;margin-top:4px;font-size:.85rem;opacity:.8}
+
+.nivel-panel[data-nivel="4"] .nivel-panel__datos small{display:none}
+
+
+/* ===== ¿Quién soy?: foto ===== */
+.acerca-layout{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;max-width:1040px;margin:45px auto 0}
+.acerca-layout .bp-prose{flex:1 1 420px;min-width:0;margin:0}
+.acerca-foto{flex:0 1 300px;margin:0}
+.acerca-foto img{display:block;width:100%;height:auto;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--coral)}
+.acerca-foto figcaption{margin-top:18px;font:.85rem var(--mono);color:var(--ink)}
+@media(max-width:800px){
+  .acerca-layout{gap:36px}
+  .acerca-foto{flex-basis:100%;max-width:280px}
+}

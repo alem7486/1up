@@ -1,5 +1,10 @@
 document.documentElement.classList.add("js");
 
+// Textos según el idioma de la página (las páginas en inglés tienen <html lang="en">)
+const TEXTOS = document.documentElement.lang === "en"
+  ? { emailInvalido: "Please enter a valid email, for example name@domain.com", enviando: "Sending...", gracias: "Thanks for your message, I'll get back to you as soon as possible.", boton: "Get in touch" }
+  : { emailInvalido: "Por favor, escribí un correo válido, por ejemplo nombre@dominio.com", enviando: "Enviando...", gracias: "Gracias por tu mensaje, te responderemos lo antes posible.", boton: "Contactar" };
+
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyFVd72f5Qmi12w6ap_3tSgYTinJw1nOeNSZg_NLmDxSFk5Xj1OjqWIRH9UxDmF220D/exec";
 
@@ -17,7 +22,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 if (!emailPattern.test(emailValue)) {
   status.className = "form-status error";
-  status.textContent = "Por favor, escribí un correo válido, por ejemplo nombre@dominio.com";
+  status.textContent = TEXTOS.emailInvalido;
   if (emailField) emailField.focus();
   return;
 }
@@ -25,17 +30,22 @@ if (!emailPattern.test(emailValue)) {
     const params = new URLSearchParams();
     const countryField = document.getElementById("country");
     const country = countryField ? countryField.value : "";
+    const levelField = document.getElementById("level");
+    const level = levelField ? levelField.value : "";
     form.querySelectorAll("input, textarea, select").forEach(function (field) {
       let value = field.value;
-      // El país se suma al mensaje para que quede guardado en la planilla de Leads
-      if (field.name === "message" && country) value = "[País: " + country + "] " + value;
+      // El nivel y el país se suman al mensaje para que queden guardados en la planilla de Leads
+      if (field.name === "message") {
+        if (country) value = "[País: " + country + "] " + value;
+        if (level) value = "[Nivel: " + level + "] " + value;
+      }
       params.append(field.name || field.id, value);
     });
     params.append("lang", document.documentElement.lang || "es");
 
     if (button) {
       button.disabled = true;
-      button.textContent = "Enviando...";
+      button.textContent = TEXTOS.enviando;
     }
 
     fetch(GOOGLE_SCRIPT_URL, {
@@ -47,15 +57,75 @@ if (!emailPattern.test(emailValue)) {
       form.reset();
       if (status) {
         status.className = "form-status success";
-        status.textContent = 'Gracias por tu mensaje, te responderemos lo antes posible.';
+        status.textContent = TEXTOS.gracias;
       }
       if (button) {
         button.disabled = false;
-        button.textContent = "Enviar mensaje";
+        button.textContent = TEXTOS.boton;
       }
     });
   });
 }
+
+// SELECTOR DE NIVELES
+const nivelBtns = document.querySelectorAll(".nivel-btn");
+const nivelPanel = document.getElementById("nivel-panel");
+const nivelCta = document.getElementById("nivel-cta");
+const levelSelect = document.getElementById("level");
+let nivelActual = "2";
+
+function mostrarNivel(n) {
+  const datos = document.getElementById("nivel-" + n + "-datos");
+  if (!nivelPanel || !datos) return;
+  nivelActual = String(n);
+
+  nivelBtns.forEach(function (btn) {
+    const activo = btn.dataset.nivel === nivelActual;
+    btn.setAttribute("aria-selected", String(activo));
+    btn.tabIndex = activo ? 0 : -1;
+    if (activo) nivelPanel.setAttribute("aria-labelledby", btn.id);
+  });
+
+  ["meta", "intro", "items", "formato", "precio"].forEach(function (campo) {
+    const origen = datos.content.querySelector('[data-campo="' + campo + '"]');
+    const destino = nivelPanel.querySelector('[data-campo="' + campo + '"]');
+    if (origen && destino) destino.innerHTML = origen.innerHTML;
+  });
+  nivelPanel.querySelectorAll('[data-campo="n"]').forEach(function (el) {
+    el.textContent = nivelActual;
+  });
+  nivelPanel.dataset.nivel = nivelActual;
+}
+
+nivelBtns.forEach(function (btn, i) {
+  btn.addEventListener("click", function () {
+    mostrarNivel(btn.dataset.nivel);
+    // En celular la ficha queda debajo de la lista: la acercamos para que se vea el cambio
+    if (window.matchMedia("(max-width: 800px)").matches && nivelPanel) {
+      const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      nivelPanel.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
+    }
+  });
+  // Flechas del teclado para moverse entre niveles
+  btn.addEventListener("keydown", function (e) {
+    let destino = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") destino = nivelBtns[(i + 1) % nivelBtns.length];
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") destino = nivelBtns[(i - 1 + nivelBtns.length) % nivelBtns.length];
+    if (destino) {
+      e.preventDefault();
+      destino.focus();
+      mostrarNivel(destino.dataset.nivel);
+    }
+  });
+});
+
+if (nivelCta && levelSelect) {
+  nivelCta.addEventListener("click", function () {
+    levelSelect.value = nivelActual;
+  });
+}
+
+if (nivelBtns.length) mostrarNivel(nivelActual);
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navMenu = document.getElementById("nav-menu");

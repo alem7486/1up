@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,12 +8,12 @@
 
   <meta
     name="description"
-    content="Conocé la idea detrás de 1UP: ordenar ideas y comunicar lo que hacés de manera simple."
+    content="Meet the idea behind 1UP: sorting out your ideas and explaining what you do in simple words."
   >
 
-  <!-- Fuentes -->
+  <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
-   <link rel="icon" type="image/x-icon" href="../favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/x-icon" href="/favicon_io/favicon-32x32.png">
   <link
     href="https://fonts.gstatic.com"
     rel="preconnect"
@@ -24,15 +24,16 @@
     rel="stylesheet"
   >
 
-  <!-- Íconos del footer -->
+  <!-- Footer icons -->
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
   >
 
-  <!-- Estilos compartidos -->
+  <!-- Shared styles -->
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="../blog.css">
+  <link rel="stylesheet" href="../suscripcion.css">
 </head>
 
 <body class="bp-page">
@@ -41,13 +42,13 @@
   <header class="site-header">
     <nav
       class="nav container"
-      aria-label="Navegación principal"
+      aria-label="Main navigation"
     >
 
       <a
         class="logo"
         href="index.html#inicio"
-        aria-label="1UP, volver al inicio"
+        aria-label="1UP, back to home"
       >
         <img src="../logo1up.png" alt="1UP">
       </a>
@@ -57,39 +58,34 @@
         type="button"
         aria-controls="nav-menu"
         aria-expanded="false"
-        aria-label="Abrir menú"
+        aria-label="Open menu"
       >
         <span></span>
         <span></span>
       </button>
 
       <div class="nav-menu" id="nav-menu">
-        <a href="../index.html#quepasa">WHAT'S UP?</a>
+        <a href="index.html#quepasa">WHAT'S UP?</a>
 
-        <a href="../index.html#niveles">
-          WHAT LEVEL ARE YOU AT?
-        </a>
+        <a href="index.html#niveles">What's your level?</a>
 
-         <a href="about-us.html">About Us</a>
+        <a href="blog.html">Blog</a>
+
+        <a href="resources.html">Resources</a>
+
+         <a href="about-us.html">Who am I?</a>
 
         <a class="nav-cta" href="index.html#contacto">
-          CONTACT<span aria-hidden="true">↗</span>
+          CONTACT <span aria-hidden="true">↗</span>
         </a>
 
-        <a
-          class="lang-switch"
-          href="/index.html"
-          lang="es"
-          hreflang="es"
-        >
-          ES
-        </a>
+        <a class="lang-switch" href="../nosotros.html" lang="es" hreflang="es">ES</a>
       </div>
 
     </nav>
   </header>
 
-  <!-- CONTENIDO -->
+  <!-- CONTENT -->
   <main id="contenido">
 
 
@@ -98,37 +94,43 @@
       aria-labelledby="acerca-titulo"
     >
       <div class="container">
-        <p class="eyebrow light">Who are we?</p>
+        <p class="eyebrow light">Who am I?</p>
 
         <h1 id="acerca-titulo">
          What is <span class="accent1">1 UP</span>
         </h1>
 
         <p class="lead">
-          A simple idea: that communicating what you do doesn't have to be an impossible level.
+          A simple idea: explaining what you do
+          shouldn't feel like an impossible level.
         </p>
       </div>
     </section>
 
-   
+
     <section
       class="acerca-content"
-      aria-label="La idea detrás de 1UP"
+      aria-label="The idea behind 1UP"
     >
       <div class="container">
+        <div class="acerca-layout">
+
+          <figure class="acerca-foto">
+            <img src="../alejandra-merlo.jpg" alt="Alejandra Merlo, creator of 1UP" width="720" height="847" loading="lazy">
+            <figcaption>That's me!</figcaption>
+          </figure>
+
         <div class="bp-prose acerca-prose">
 
-          <p>1UP was created to support those who have something valuable to offer but don’t always know how to convey it. Because knowing your work doesn’t mean it’s easy to explain it on a website, in a publication, or in a conversation with a potential client.</p>
-
-            <p>I'm <a href="https://www.linkedin.com/in/alejandramerlo/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Alejandra Merlo</a> and I have nearly 15 years of experience in marketing, communications, and design. During that time, I worked for companies and organizations. Over a year ago, due to life circumstances, I embarked on my independent journey, helping brands and entrepreneurs communicate their value more clearly and effectively. From content creation to teaching and digital marketing work, I found myself collaborating on a project for entrepreneurs that led me to take the plunge and build my own brand.</p>
-
-            <p>While I use AI responsibly, my brain is still in charge when it comes to creating ideas and solutions that are authentic and useful. For example, all the text you see on this website was written by me. And that’s how I’ll help you grow your brand without having to rely 100% on AI.</p>
-
-          <p>I invite you to take another shot at the game and level up your communication. <a href="/index.html#contacto" style="text-decoration: underline;">Write to me!</a></p>
-
           <p>
-      P.S.: Yes, I wrote “WE” because I have collaborators if your brand needs something more specific, such as social media management, paid media, or graphic design.</p>
-          <br>
+            1UP was created to support people who have something valuable to offer but don't always know
+            how to talk about it. Because knowing your work inside out doesn't make it easy to explain on a website, in a social media post or in a conversation with a potential client.  </p>
+
+            <p>I'm <a href="https://www.linkedin.com/in/alejandramerlo/"target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Alejandra Merlo</a> and I have 15+ years of experience in marketing, communication and design. In that time I've worked for companies and organizations. A year and a half ago I went independent, helping brands and entrepreneurs communicate their value more clearly and effectively. Through content creation, teaching and digital marketing work, I ended up collaborating on a project for entrepreneurs that made me decide to build my own brand.</p>
+
+            <p>I use AI responsibly, but my brain is the one in charge of coming up with ideas and solutions that are authentic and useful. For example, I wrote all the original texts on this website myself. And that's how I'll help you grow your brand without relying 100% on AI.</p>
+
+          <p>I invite you to take one more chance in the game and level up your communication. <a href="index.html#contacto" style="text-decoration: underline;">Let's talk!</a></p> <br>
 
           </div>
         </div>
@@ -137,6 +139,37 @@
 
   </main>
 
+  <!-- SUBSCRIPTION BAND -->
+  <section class="sub-band" id="suscripcion" aria-labelledby="sub-band-title">
+    <div class="container sub-band__inner">
+
+      <div class="sub-band__text">
+        <p class="eyebrow light"><span class="status-dot"></span>The 1UP list</p>
+        <h2 id="sub-band-title">Join in and level up your communication.</h2>
+        <p>Ideas, resources and templates to communicate your business, straight to your inbox. No spam, unsubscribe anytime.</p>
+      </div>
+
+      <form id="sub-form" class="sub-band__form" novalidate>
+        <div class="sub-band__row">
+          <label class="sr-only" for="sub-name">Your name</label>
+          <input id="sub-name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+          <label class="sr-only" for="sub-email">Your email</label>
+          <input id="sub-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required />
+        </div>
+        <button id="sub-button" class="sub-band__btn" type="submit">Subscribe <span aria-hidden="true">→</span></button>
+
+        <!-- anti-spam honeypot: invisible to people -->
+        <div class="sub-hp" aria-hidden="true">
+          <label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p class="sub-band__fine">By subscribing you agree to receive emails from 1UP. You can unsubscribe anytime.</p>
+        <p id="sub-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-row">
@@ -144,7 +177,7 @@
       <a
         class="logo"
         href="index.html#inicio"
-        aria-label="1UP, volver al inicio"
+        aria-label="1UP, back to home"
       >
         <img src="../logo2.png" alt="1UP">
       </a>
@@ -156,25 +189,25 @@
       <div
         class="footer-socials"
         role="group"
-        aria-label="Redes sociales"
+        aria-label="Social media"
       >
         <a
           href="https://www.facebook.com/1up.myc/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Facebook de 1UP"
+          aria-label="1UP on Facebook"
         >
           <i class="bi bi-facebook" aria-hidden="true"></i>
         </a>
 
-      <a href="https://www.instagram.com/1up.myc/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de 1UP">
+      <a href="https://www.instagram.com/1up.myc/" target="_blank" rel="noopener noreferrer" aria-label="1UP on Instagram">
           <i class="bi bi-instagram" aria-hidden="true"></i>
         </a>
         <a
           href="https://www.linkedin.com/company/1up.myc/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="LinkedIn de 1UP"
+          aria-label="1UP on LinkedIn"
         >
           <i class="bi bi-linkedin" aria-hidden="true"></i>
         </a>
@@ -188,7 +221,7 @@
     </div>
   </footer>
 
-  <!-- Menú móvil y año del footer, sin loader -->
+  <!-- Mobile menu and footer year, no loader -->
   <script>
     const menuButton = document.querySelector(".menu-toggle");
     const navMenu = document.querySelector("#nav-menu");
@@ -196,7 +229,7 @@
     function closeMenu() {
       navMenu.classList.remove("open");
       menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Abrir menú");
+      menuButton.setAttribute("aria-label", "Open menu");
     }
 
     menuButton.addEventListener("click", () => {
@@ -205,7 +238,7 @@
       menuButton.setAttribute("aria-expanded", String(isOpen));
       menuButton.setAttribute(
         "aria-label",
-        isOpen ? "Cerrar menú" : "Abrir menú"
+        isOpen ? "Close menu" : "Open menu"
       );
     });
 
@@ -227,6 +260,8 @@
     document.querySelector("#year").textContent =
       new Date().getFullYear();
   </script>
+
+  <script src="../formulario-suscripcion.js"></script>
 
 </body>
 </html>
