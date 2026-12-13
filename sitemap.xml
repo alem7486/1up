@@ -1,84 +1,144 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://1-up.com.ar/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/"/>
   </url>
-
+  <url>
+    <loc>https://1-up.com.ar/en/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/"/>
+  </url>
   <url>
     <loc>https://1-up.com.ar/blog.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog.html"/>
   </url>
-
- <url>
-    <loc>https://1-up.com.ar/nosotros.html</loc>
-  </url>
-
-  <url>
-    <loc>https://1-up.com.ar/blog2-la-IA-te-pone-en-aprietos.html</loc>
-  </url>
-
-  <url>
-    <loc>https://1-up.com.ar/blog1-como-empiezo.html</loc>
-  </url>
-
-  <url>
-    <loc>https://1-up.com.ar/en/index.html</loc>
-  </url>
-
-  <url>
-    <loc>https://1-up.com.ar/blog6-glosario-redes.html</loc>
-  </url>
-
-  <url>
-    <loc>https://1-up.com.ar/en/about-us.html</loc>
-  </url>
-
   <url>
     <loc>https://1-up.com.ar/en/blog.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog.html"/>
   </url>
-
+  <url>
+    <loc>https://1-up.com.ar/nosotros.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/nosotros.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/about-us.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/nosotros.html"/>
+  </url>
+  <url>
+    <loc>https://1-up.com.ar/en/about-us.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/nosotros.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/about-us.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/nosotros.html"/>
+  </url>
   <url>
     <loc>https://1-up.com.ar/recursos.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/recursos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/recursos.html"/>
   </url>
-
   <url>
     <loc>https://1-up.com.ar/en/resources.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/recursos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/recursos.html"/>
   </url>
-
+  <url>
+    <loc>https://1-up.com.ar/blog1-como-empiezo.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog1-como-empiezo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog1-where-to-start.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog1-como-empiezo.html"/>
+  </url>
   <url>
     <loc>https://1-up.com.ar/en/blog1-where-to-start.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog1-como-empiezo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog1-where-to-start.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog1-como-empiezo.html"/>
   </url>
-
+  <url>
+    <loc>https://1-up.com.ar/blog2-la-IA-te-pone-en-aprietos.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog2-la-IA-te-pone-en-aprietos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog2-ai-is-putting-you-on-the-spot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog2-la-IA-te-pone-en-aprietos.html"/>
+  </url>
   <url>
     <loc>https://1-up.com.ar/en/blog2-ai-is-putting-you-on-the-spot.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog2-la-IA-te-pone-en-aprietos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog2-ai-is-putting-you-on-the-spot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog2-la-IA-te-pone-en-aprietos.html"/>
   </url>
-
   <url>
     <loc>https://1-up.com.ar/blog3-marcas-con-nostalgia.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog3-marcas-con-nostalgia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog3-brands-and-nostalgia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog3-marcas-con-nostalgia.html"/>
   </url>
-
   <url>
     <loc>https://1-up.com.ar/en/blog3-brands-and-nostalgia.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog3-marcas-con-nostalgia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog3-brands-and-nostalgia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog3-marcas-con-nostalgia.html"/>
   </url>
-
   <url>
     <loc>https://1-up.com.ar/blog4-mostrando-lo-que-vendes.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog4-mostrando-lo-que-vendes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog4-are-you-showing-what-you-sell.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog4-mostrando-lo-que-vendes.html"/>
   </url>
-
   <url>
     <loc>https://1-up.com.ar/en/blog4-are-you-showing-what-you-sell.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog4-mostrando-lo-que-vendes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog4-are-you-showing-what-you-sell.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog4-mostrando-lo-que-vendes.html"/>
   </url>
-
   <url>
     <loc>https://1-up.com.ar/blog5-tendencias_novdic.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog5-tendencias_novdic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog5-digital-trends.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog5-tendencias_novdic.html"/>
   </url>
-
   <url>
     <loc>https://1-up.com.ar/en/blog5-digital-trends.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog5-tendencias_novdic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog5-digital-trends.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog5-tendencias_novdic.html"/>
   </url>
-
+  <url>
+    <loc>https://1-up.com.ar/blog6-glosario-redes.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog6-glosario-redes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog6-social-media-glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog6-glosario-redes.html"/>
+  </url>
   <url>
     <loc>https://1-up.com.ar/en/blog6-social-media-glossary.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://1-up.com.ar/blog6-glosario-redes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1-up.com.ar/en/blog6-social-media-glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1-up.com.ar/blog6-glosario-redes.html"/>
   </url>
-
 </urlset>
