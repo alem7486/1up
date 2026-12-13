@@ -1,15 +1,3 @@
-/* =========================================================
-   Suscripción a la lista de 1UP (banda .sub-band).
-   Mismo patrón que formulario-blog.js: POST no-cors a Google
-   Apps Script. Mandamos type="subscribe" para separar los
-   suscriptores de los mensajes de contacto.
-
-   SUBSCRIBE_URL apunta, por defecto, al MISMO Apps Script que
-   ya usás en el formulario de contacto/blog, así captura desde
-   el primer día. Si querés mandarlos a otra pestaña del Sheet o
-   a una herramienta de email (Mailchimp, Brevo, MailerLite),
-   cambiá esta URL.
-   ========================================================= */
 (() => {
   const SUBSCRIBE_URL = "https://script.google.com/macros/s/AKfycbyFVd72f5Qmi12w6ap_3tSgYTinJw1nOeNSZg_NLmDxSFk5Xj1OjqWIRH9UxDmF220D/exec";
 
@@ -84,6 +72,8 @@
         body: params.toString()
       });
       setStatus(T.bienvenida, 'success');
+      window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({ event: 'suscripcion_newsletter' });
       form.reset();
       if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Newsletter 1UP' });
     } catch (error) {
