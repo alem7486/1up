@@ -43,7 +43,7 @@
     vendés:vendes volvés:vuelves
     conseguís:consigues decidís:decides decís:dices definís:defines elegís:eliges escribís:escribes
     pedís:pides preferís:prefieres recibís:recibes seguís:sigues sentís:sientes subís:subes venís:vienes
-    anotá:anota armá:arma buscá:busca comprá:compra contá:cuenta contestá:contesta copiá:copia creá:crea
+    anotá:anota armá:arma buscá:busca calculá:calcula comprá:compra contá:cuenta contestá:contesta copiá:copia creá:crea
     dejá:deja descargá:descarga detectá:detecta empezá:empieza entrá:entra guardá:guarda hablá:habla
     investigá:investiga llevá:lleva mandá:manda mirá:mira mostrá:muestra pensá:piensa probá:prueba
     publicá:publica recordá:recuerda reservá:reserva revisá:revisa sumá:suma tomá:toma transformá:transforma usá:usa
