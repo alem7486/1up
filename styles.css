@@ -526,3 +526,6 @@ h1,h2,h3,p{margin-top:0}h1{max-width:790px;margin-bottom:25px;font-size:clamp(3.
 }
 @media(max-width:800px){.levelup__stage{max-width:240px}}
 @media(prefers-reduced-motion:reduce){.levelup__hero,.levelup__coin,.levelup__pop{animation:none}}
+
+/* Nota del tipo de cambio (la agrega pais.js) */
+.nivel-panel__cambio a { text-decoration: underline; }
