@@ -28,6 +28,8 @@
     ["a vos", "a ti"],
     ["una marca chica", "una marca pequeña"],
     ["acá", "aquí"]
+    ["mirá", "mira"]
+    ["abrí", "abre"]
   ];
 
 
