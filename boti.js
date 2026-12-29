@@ -51,7 +51,7 @@
     quien: { texto: ["Alejandra Merlo. Tiene más de 15 años de experiencia en marketing, comunicación y diseño, y creó 1UP para ayudar a marcas y emprendedores a contar lo que hacen."], opciones: [["Conocerla", "url:nosotros.html"], ["Hablar con Alejandra", "lead"], ["Volver al menú", "menu"]] },
     bot: { texto: [v("Soy un bot de respuestas armadas, no una persona. Si preferís hablar con alguien de carne y hueso, le paso tu mensaje a Alejandra.", "Soy un bot de respuestas automáticas, no una persona. Si prefieres hablar con alguien de carne y hueso, le paso tu mensaje a Alejandra.")], opciones: [["Hablar con Alejandra", "lead"], ["Volver al menú", "menu"]] },
     gracias: { texto: ["¡De nada! (L)"], opciones: MENU },
-    nose: { texto: [v("Esa no la sé, y prefiero no inventarte. ¿Querés que se la pase a Alejandra?", "Esa no la sé, y prefiero no inventar. ¿Quieres que le pase tu consulta a Alejandra?")], opciones: [[v("Sí, pasásela", "Sí, pásasela"), "lead"], ["Volver al menú", "menu"]] }
+    nose: { texto: [v("Esa no la sé, y prefiero no inventarte. ¿Querés que se la pase a Alejandra? Tocá un botón:", "Esa no la sé, y prefiero no inventar. ¿Quieres que le pase tu consulta a Alejandra? Toca un botón:")], opciones: [[v("Sí, pasásela", "Sí, pásasela"), "lead"], ["Volver al menú", "menu"]] }
   };
   const OPCIONES_NIVEL = [["Quiero avanzar con esto", "lead"], ["Ver los niveles", "url:index.html#niveles"], ["Volver al menú", "menu"]];
 
@@ -217,7 +217,7 @@
         d.append(l);
       } else {
         const b = el("button", "", txt);
-        b.addEventListener("click", () => { quitarOpciones(); agregar("yo", txt); input.focus({ preventScroll: true }); ir(a); });
+        b.addEventListener("click", () => { quitarOpciones(); S.fallas = 0; agregar("yo", txt); input.focus({ preventScroll: true }); ir(a); });
         d.append(b);
       }
     });
@@ -315,7 +315,13 @@
   function ir(id) {
     dejarJuego();
     if (id === "tateti") return empezarJuego();
-    if (id === "lead") { S.paso = 0; if (S.datos.nombre) delete S.datos.nombre; guardar(); return decir([PASOS[0][1]], [["Cancelar", "cancelar"]]); }
+    if (id === "corregir") return decir(["¿Qué dato corregimos?"], [["Nombre", "dato:0"], ["Correo", "dato:1"], ["País", "dato:2"], ["Negocio", "dato:3"], ["Está todo bien", "resumen"]]);
+    if (id === "resumen") return resumen();
+    if (id.startsWith("dato:")) {
+      S.paso = +id.slice(5); S.corrige = true; guardar();
+      return decir([v("Escribilo de nuevo.", "Escríbelo de nuevo.")], [["Cancelar", "cancelar"]]);
+    }
+    if (id === "lead") { S.paso = 0; S.corrige = false; if (S.datos.nombre) delete S.datos.nombre; guardar(); return decir([PASOS[0][1]], [["Cancelar", "cancelar"]]); }
     if (id === "cancelar") { S.paso = -1; guardar(); return decir([v("Listo, no mandé nada.", "Listo, no envié nada.")], MENU); }
     if (id === "enviar") return mandar();
     const r = RESPUESTAS[id];
@@ -325,20 +331,63 @@
     decir(r.texto, r.opciones || OPCIONES_NIVEL);
   }
 
-  function recibir(txt) {
+  // "Hola, soy Ana" -> "Ana". Si solo saludó, devuelve vacío y el bot vuelve a preguntar
+  function limpiarNombre(txt) {
+    const saludo = /^(hola+|holis|buenas( tardes| noches)?|buen[oa]?s? d[ií]as?|buenos d[ií]as|qu[eé] tal|c[oó]mo (est[aá]s|va|and[aá]s)|hey|hi|hello)(?![\p{L}])[\s,.!¡¿?:;-]*/iu;
+    const presenta = /^(yo )?(soy|me llamo|mi nombre es)\s+/i;
+    let antes;
+    txt = txt.replace(/^[\s¡¿]+/, "");
+    do { antes = txt; txt = txt.replace(saludo, "").replace(presenta, ""); } while (txt !== antes);
+    return /\p{L}/u.test(txt) ? txt.replace(/[\s,.!]+$/, "") : "";
+  }
+
+  const sinTildes = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¡!¿?.,]/g, "").trim();
+
+  // Si escriben en vez de tocar un botón: "sí", "no" o el texto del botón
+  function elegirEscribiendo(txt, ops) {
+    const t = sinTildes(txt), lista = (ops || []).filter(o => !o[1].startsWith("url:"));
+    const empieza = re => lista.find(o => re.test(sinTildes(o[0])));
+    const igual = lista.find(o => sinTildes(o[0]) === t);
+    if (igual) return igual;
+    if (/^(si+|sip|dale|ok|okey|claro|listo|correcto|perfecto|esta bien|obvio)( |$)/.test(t)) return empieza(/^si( |$)/);
+    if (/^no (se|entiendo|entendi)( |$)/.test(t)) return;
+    if (/^(no|nop|nono|todavia no|aun no)( |$)/.test(t)) return empieza(/^(no|todavia no|corregir)( |$)/);
+  }
+
+  function resumen() {
+    const d = S.datos;
+    S.paso = PASOS.length; S.corrige = false; guardar();
+    return decir([tx(v("Le mando esto", "Le envío esto")) + " a Alejandra:\n\nNombre: " + d.nombre + "\nCorreo: " + d.email + "\nPaís: " + d.pais + (d.nivel ? "\nNivel: " + d.nivel : "") + "\nNegocio: " + d.negocio + "\n\n¿Está bien?"], CONFIRMAR);
+  }
+  const CONFIRMAR = [[v("Sí, mandalo", "Sí, envíalo"), "enviar"], ["Corregir", "corregir"], ["Cancelar", "cancelar"]];
+
+  // No entendió: repite los mismos botones. A la segunda seguida, ofrece pasarle el mensaje a Alejandra
+  function noEntendi(ops) {
+    S.fallas = (S.fallas || 0) + 1; guardar();
+    if (S.fallas >= 2 && !(S.juego && !S.juego.fin)) { S.fallas = 0; return ir("nose"); }
+    decir([v("Perdón, no te entendí. Tocá uno de estos botones para seguir:", "Perdón, no te entendí. Toca uno de estos botones para seguir:")], ops && ops.length ? ops : MENU);
+  }
+
+  function recibir(txt, ops) {
+    const elegida = elegirEscribiendo(txt, ops);
+    if (elegida && !(S.paso >= 0 && S.paso < PASOS.length && elegida[1] !== "cancelar")) { S.fallas = 0; return ir(elegida[1]); }
+    if (S.paso === PASOS.length) return decir([v("Todavía no lo mandé. Tocá uno de estos botones para seguir:", "Todavía no lo envié. Toca uno de estos botones para seguir:")], CONFIRMAR);
     if (S.paso >= 0 && S.paso < PASOS.length) {
       const campo = PASOS[S.paso][0];
       if (campo === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(txt))
         return decir([v("Ese correo no me cierra. Escribilo así: nombre@dominio.com", "Ese correo no parece válido. Escríbelo así: nombre@dominio.com")], [["Cancelar", "cancelar"]]);
+      if (campo === "nombre") {
+        txt = limpiarNombre(txt);
+        if (!txt) return decir([v("¡Hola! :) ¿Y tu nombre? Así Alejandra sabe a quién responderle.", "¡Hola! :) ¿Y tu nombre? Así Alejandra sabe a quién responder.")], [["Cancelar", "cancelar"]]);
+      }
       S.datos[campo] = txt; S.paso++; guardar();
-      if (S.paso < PASOS.length) return decir([PASOS[S.paso][1]], [["Cancelar", "cancelar"]]);
-      const d = S.datos;
-      return decir([tx(v("Le mando esto", "Le envío esto")) + " a Alejandra:\n\nNombre: " + d.nombre + "\nCorreo: " + d.email + "\nPaís: " + d.pais + (d.nivel ? "\nNivel: " + d.nivel : "") + "\nNegocio: " + d.negocio + "\n\n¿Está bien?"],
-        [[v("Sí, mandalo", "Sí, envíalo"), "enviar"], ["Corregir", "lead"], ["Cancelar", "cancelar"]]);
+      if (!S.corrige && S.paso < PASOS.length) return decir([PASOS[S.paso][1]], [["Cancelar", "cancelar"]]);
+      return resumen();
     }
     const limpio = txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const hit = PALABRAS.find(p => p[0].test(limpio));
-    ir(hit ? hit[1] : "nose");
+    if (hit) { S.fallas = 0; return ir(hit[1]); }
+    noEntendi(ops);
   }
 
   async function mandar() {
@@ -355,7 +404,8 @@
       await fetch(url, { method: "POST", mode: "no-cors", body: cuerpo });
       S.paso = -1; guardar();
       if (typeof window.fbq === "function") window.fbq("track", "Lead");
-      decir(["¡Listo! (*) Ya salió tu mensaje. Alejandra te responde a " + d.email + "."], MENU);
+      decir(["¡Listo! (*) Ya salió tu mensaje. Alejandra te escribe a " + d.email + " dentro de 24 horas hábiles.",
+        v("Ahora te llega un correo de confirmación. Si no lo ves, mirá en Spam o No deseado.", "Ahora te llega un correo de confirmación. Si no lo ves, revisa Spam o No deseado.")], MENU);
     } catch (e) {
       decir([tx(v("Uy, no pude mandarlo. Probá de nuevo o escribile directo a ", "No pude enviarlo. Inténtalo de nuevo o escríbele directamente a ")) + CONFIG.email + "."], [[v("Probar de nuevo", "Intentar de nuevo"), "enviar"], ["Volver al menú", "menu"]]);
     }
@@ -413,7 +463,8 @@
   form.addEventListener("submit", e => {
     e.preventDefault();
     const t = input.value.trim(); if (!t) return;
-    input.value = ""; emoticones(false); quitarOpciones(); agregar("yo", t); recibir(t);
+    const ops = S.opts;
+    input.value = ""; emoticones(false); quitarOpciones(); agregar("yo", t); recibir(t, ops);
   });
 
   function textosFijos() {
