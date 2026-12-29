@@ -30,6 +30,9 @@
     ["acá", "aquí"],
     ["mirá", "mira"],
     ["abrí", "abre"],
+    ["compará", "compara"],
+    ["sacá", "saca"],
+
   ];
 
 
@@ -100,6 +103,7 @@
 
     function nodoTexto(nodo) {
       const padre = nodo.parentNode && nodo.parentNode.nodeName;
+      if (nodo.parentElement && nodo.parentElement.closest(".c1")) return; // el chat (boti.js) tiene sus propios textos
       if (padre === "SCRIPT" || padre === "STYLE" || padre === "TEXTAREA") return;
       const nuevo = adaptar(nodo.data);
       if (nuevo === nodo.data) return;
@@ -114,6 +118,7 @@
       while (textos.nextNode()) nodoTexto(textos.currentNode);
       if (!raiz.querySelectorAll) return;
       raiz.querySelectorAll(ATRIBUTOS.map(a => "[" + a + "]").join(",")).forEach(el => {
+        if (el.closest(".c1")) return;
         ATRIBUTOS.forEach(a => {
           const valor = el.getAttribute(a);
           if (!valor || adaptar(valor) === valor) return;
@@ -249,6 +254,7 @@
   function aplicar(pais) {
     if (!pais || pais === paisActual) return;
     paisActual = pais;
+    document.documentElement.dataset.pais = pais; // lo lee el chat (boti.js)
     if (MANTIENEN_VOSEO.includes(pais) || document.documentElement.lang === "en") restaurarTextos();
     else adaptarTextos();
     mostrarDolares();
