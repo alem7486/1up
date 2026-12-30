@@ -359,7 +359,7 @@
     S.paso = PASOS.length; S.corrige = false; guardar();
     return decir([tx(v("Le mando esto", "Le envío esto")) + " a Alejandra:\n\nNombre: " + d.nombre + "\nCorreo: " + d.email + "\nPaís: " + d.pais + (d.nivel ? "\nNivel: " + d.nivel : "") + "\nNegocio: " + d.negocio + "\n\n¿Está bien?"], CONFIRMAR);
   }
-  const CONFIRMAR = [[v("Sí, mandalo", "Sí, envíalo"), "enviar"], ["Corregir", "corregir"], ["Cancelar", "cancelar"]];
+  const CONFIRMAR = [[v("Sí, mandalo", "Sí, envíalo"), "enviar"], ["Corregir", "corregir"], ["Cancelar", "cancelar"], ["Política de privacidad", "url:privacidad.html"]];
 
   // No entendió: repite los mismos botones. A la segunda seguida, ofrece pasarle el mensaje a Alejandra
   function noEntendi(ops) {
@@ -401,9 +401,11 @@
       lang: document.documentElement.lang || "es"
     });
     try {
-      await fetch(url, { method: "POST", mode: "no-cors", body: cuerpo });
+      const respuesta = await fetch(url, { method: "POST", body: cuerpo });
+      const datos = await respuesta.json();
+      if (!datos.ok) throw new Error(datos.error || "sin confirmación");
       S.paso = -1; guardar();
-      if (typeof window.fbq === "function") window.fbq("track", "Lead");
+      if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: "Chat 1UP" });
       decir(["¡Listo! (*) Ya salió tu mensaje. Alejandra te escribe a " + d.email + " dentro de 24 horas hábiles.",
         v("Ahora te llega un correo de confirmación. Si no lo ves, mirá en Spam o No deseado.", "Ahora te llega un correo de confirmación. Si no lo ves, revisa Spam o No deseado.")], MENU);
     } catch (e) {

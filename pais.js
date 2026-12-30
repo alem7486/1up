@@ -38,7 +38,7 @@
 
   const PALABRAS = `
     vos:tú sos:eres
-    aceptás:aceptas acordás:acuerdas animás:animas armás:armas buscás:buscas cancelás:cancelas comprás:compras
+    agendá:agenda completás:completas cerrás:cierras confirmás:confirmas dejás:dejas demostrás:demuestras aceptás:aceptas acordás:acuerdas animás:animas armás:armas buscás:buscas cancelás:cancelas comprás:compras
     comunicás:comunicas confiás:confías contás:cuentas conversás:conversas creás:creas empezás:empiezas
     encontrás:encuentras escuchás:escuchas estudiás:estudias ganás:ganas hablás:hablas llamás:llamas
     llegás:llegas llevás:llevas mandás:mandas mirás:miras mostrás:muestras necesitás:necesitas pagás:pagas
@@ -103,7 +103,7 @@
 
     function nodoTexto(nodo) {
       const padre = nodo.parentNode && nodo.parentNode.nodeName;
-      if (nodo.parentElement && nodo.parentElement.closest(".c1")) return; // el chat (boti.js) tiene sus propios textos
+      if (nodo.parentElement && nodo.parentElement.closest(".c1, [data-textual]")) return; // el chat (boti.js) tiene sus propios textos y los testimonios no se tocan
       if (padre === "SCRIPT" || padre === "STYLE" || padre === "TEXTAREA") return;
       const nuevo = adaptar(nodo.data);
       if (nuevo === nodo.data) return;
@@ -118,7 +118,7 @@
       while (textos.nextNode()) nodoTexto(textos.currentNode);
       if (!raiz.querySelectorAll) return;
       raiz.querySelectorAll(ATRIBUTOS.map(a => "[" + a + "]").join(",")).forEach(el => {
-        if (el.closest(".c1")) return;
+        if (el.closest(".c1, [data-textual]")) return;
         ATRIBUTOS.forEach(a => {
           const valor = el.getAttribute(a);
           if (!valor || adaptar(valor) === valor) return;

@@ -2,8 +2,8 @@ document.documentElement.classList.add("js");
 
 // Textos según el idioma de la página (las páginas en inglés tienen <html lang="en">)
 const TEXTOS = document.documentElement.lang === "en"
-  ? { emailInvalido: "Please enter a valid email, for example name@domain.com", enviando: "Sending...", gracias: "Thanks for your message, I'll get back to you as soon as possible.", boton: "Get in touch" }
-  : { emailInvalido: "Por favor, escribí un correo válido, por ejemplo nombre@dominio.com", enviando: "Enviando...", gracias: "Gracias por tu mensaje, te responderemos lo antes posible.", boton: "Contactar" };
+  ? { emailInvalido: "Please enter a valid email, for example name@domain.com", enviando: "Sending...", gracias: "Thanks for your message, I'll get back to you as soon as possible.", graciasLlamada: "Thanks for your message. I'll email you to set a time for the call.", error: "Your message couldn't be sent. Your details are still here: please try again or write to contacto@1-up.com.ar", boton: "Get in touch" }
+  : { emailInvalido: "Por favor, escribí un correo válido, por ejemplo nombre@dominio.com", enviando: "Enviando...", gracias: "Gracias por tu mensaje, te responderemos lo antes posible.", graciasLlamada: "Gracias por tu mensaje. Te escribo por correo para coordinar el horario de la llamada.", error: "No se pudo enviar. Tus datos siguen acá: probá de nuevo o escribime a contacto@1-up.com.ar", boton: "Contactar" };
 
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyFVd72f5Qmi12w6ap_3tSgYTinJw1nOeNSZg_NLmDxSFk5Xj1OjqWIRH9UxDmF220D/exec";
@@ -32,12 +32,16 @@ if (!emailPattern.test(emailValue)) {
     const country = countryField ? countryField.value : "";
     const levelField = document.getElementById("level");
     const level = levelField ? levelField.value : "";
+    const callField = document.getElementById("call");
+    const quiereLlamada = Boolean(callField && callField.checked && !callField.closest("[hidden]"));
     form.querySelectorAll("input, textarea, select").forEach(function (field) {
+      if (field === callField) return; // el pedido de llamada viaja dentro del mensaje
       let value = field.value;
       // El nivel y el país se suman al mensaje para que queden guardados en la planilla de Leads
       if (field.name === "message") {
         if (country) value = "[País: " + country + "] " + value;
         if (level) value = "[Nivel: " + level + "] " + value;
+        if (quiereLlamada) value = "[Quiere la llamada de 15 min] " + value;
       }
       params.append(field.name || field.id, value);
     });
@@ -48,23 +52,41 @@ if (!emailPattern.test(emailValue)) {
       button.textContent = TEXTOS.enviando;
     }
 
-    fetch(GOOGLE_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: params.toString()
-    }).finally(function () {
-      form.reset();
-      if (status) {
+    if (status) {
+      status.className = "form-status";
+      status.textContent = "";
+    }
+
+    // El envío solo se da por bueno si la planilla contesta { ok: true }
+    fetch(GOOGLE_SCRIPT_URL, { method: "POST", body: params })
+      .then(function (respuesta) { return respuesta.json(); })
+      .then(function (datos) {
+        if (!datos.ok) throw new Error(datos.error || "sin confirmación");
+        form.reset();
+        mostrarOpcionLlamada();
         status.className = "form-status success";
-        status.textContent = TEXTOS.gracias;
-      }
-      if (button) {
-        button.disabled = false;
-        button.textContent = TEXTOS.boton;
-      }
-    });
+        status.textContent = quiereLlamada ? TEXTOS.graciasLlamada : TEXTOS.gracias;
+        if (typeof fbq === "function") fbq("track", "Lead", { content_name: "Formulario de contacto" });
+      })
+      .catch(function (error) {
+        status.className = "form-status error";
+        status.textContent = TEXTOS.error;
+        console.error("Formulario de contacto:", error);
+      })
+      .finally(function () {
+        if (button) {
+          button.disabled = false;
+          button.textContent = TEXTOS.boton;
+        }
+      });
   });
+}
+
+// La llamada de 15 minutos se ofrece para los niveles 3 y 4, o si no saben su nivel
+function mostrarOpcionLlamada() {
+  const opcion = document.getElementById("call-option");
+  const nivel = document.getElementById("level");
+  if (opcion && nivel) opcion.hidden = nivel.value === "1" || nivel.value === "2";
 }
 
 // SELECTOR DE NIVELES
@@ -122,7 +144,12 @@ nivelBtns.forEach(function (btn, i) {
 if (nivelCta && levelSelect) {
   nivelCta.addEventListener("click", function () {
     levelSelect.value = nivelActual;
+    mostrarOpcionLlamada();
   });
+}
+if (levelSelect) {
+  levelSelect.addEventListener("change", mostrarOpcionLlamada);
+  mostrarOpcionLlamada();
 }
 
 if (nivelBtns.length) mostrarNivel(nivelActual);
@@ -161,37 +188,6 @@ if ("IntersectionObserver" in window) {
 const year = document.getElementById("year");
 if (year) {
   year.textContent = new Date().getFullYear();
-}
-
-const loader = document.getElementById("loader");
-const loaderFill = document.getElementById("loader-fill");
-const loaderHero = document.getElementById("loader-hero");
-const loaderPct = document.getElementById("loader-pct");
-
-function hideLoader() {
-  if (loader) {
-    loader.classList.add("done");
-    document.body.style.overflow = "";
-  }
-}
-
-if (loader && loaderFill && loaderHero) {
-  document.body.style.overflow = "hidden";
-  let progress = 0;
-
-  const timer = setInterval(function () {
-    progress = Math.min(100, progress + Math.random() * 9 + 3);
-    loaderFill.style.width = progress + "%";
-loaderHero.style.left = "calc(" + progress + "% - " + progress * 0.46 + "px)";
-    loaderPct.textContent = Math.floor(progress);
-
-    if (progress >= 100) {
-      clearInterval(timer);
-      setTimeout(hideLoader, 350);
-    }
-  }, 110);
-
-  setTimeout(hideLoader, 4000);
 }
 
 const scrollFill = document.getElementById("scroll-fill");

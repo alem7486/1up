@@ -78,16 +78,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </symbol>
   </svg>
 
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-track">
-      <div class="loader-fill" id="loader-fill"></div>
-      <div class="loader-hero" id="loader-hero">
-        <svg class="pixel-sprite" viewBox="0 0 12 12" shape-rendering="crispEdges"><use href="#pixel-hero"/></svg>
-      </div>
-    </div>
-    <p>LOADING… <span id="loader-pct">0</span>%</p>
-  </div>
-
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-fill" id="scroll-fill"></div>
     <div class="scroll-hero" id="scroll-hero">
@@ -113,7 +103,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a target="_blank" rel="noopener noreferrer" href="blog.html">Blog</a>
         <a href="resources.html">Resources</a>
         <a href="about-us.html">Who am I?</a>
-        <a class="nav-cta" href="#contacto">START MISSION<span>↗</span></a>
+        <a class="nav-cta" href="#contacto">Improve my communication <span>↗</span></a>
         <a class="lang-switch" href="../index.html" lang="es" hreflang="es">ES</a>
       </div>
 
@@ -274,16 +264,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </h2>
 
       <p class="contact-stage__description">
-        Tell me what you sell and what your goals are. I'll email you to set up a one-hour session where we'll:
-        <br>
-
-        <ul style="list-style: none; padding-left: 0;">
-          <li>🚨 Review where you are now</li>
-          <li>🎯 Review your goals</li>
-          <li>🗒️ Make short-term recommendations</li>
-          <li>💡 Build an action plan</li>
-        </ul>
+        Tell me what you sell and what your goals are. I'll reply by email with the next steps.
       </p>
+
+      <!-- Free call: form first, then we set the time -->
+      <div class="contact-stage__llamada">
+        <p>Not sure which level is right for you? Book a free 15-minute call. Tell me about your business and I'll tell you where to start.</p>
+        <ul>
+          <li>It's also for you if you're at level 3 or 4.</li>
+          <li>Fill in the form first, then we'll set a time by email.</li>
+          <li>There are 4 spots per week.</li>
+        </ul>
+      </div>
 
       <!-- How I work and get paid -->
       <div class="contact-stage__pago">
@@ -306,6 +298,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <option value="4">Level 4: I sell with digital marketing</option>
         </select>
       </div>
+
+      <label class="contact-stage__check" id="call-option">
+        <input id="call" name="call" type="checkbox" />
+        <span>I want the free 15-minute call</span>
+      </label>
 
       <div class="contact-stage__fields">
         <div class="contact-stage__field">
@@ -380,6 +377,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         Get in touch
       </button>
 
+      <p class="contact-stage__privacidad">I use these details to answer your enquiry. More details in the <a href="privacy.html">privacy policy</a>.</p>
+
       <p
         id="form-status"
         class="form-status"
@@ -418,7 +417,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
         </div>
 
-        <p class="sub-band__fine">By subscribing you agree to receive emails from 1UP. You can unsubscribe anytime.</p>
+        <p class="sub-band__fine">By subscribing you agree to receive emails from 1UP. You can unsubscribe anytime. More details in the <a href="privacy.html">privacy policy</a>.</p>
         <p id="sub-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
 
@@ -449,12 +448,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <p class="footer-legal">
-        1UP® is a registered trademark · <span id="year"></span>
+        1UP® is a registered trademark · <span id="year"></span> · <a class="footer-privacidad" href="privacy.html">Privacy policy</a>
       </p>
 
     </div>
   </footer>
 
+  <script src="../casos.js"></script>
   <script src="../pais.js"></script>
   <script src="../script.js"></script>
   <script src="../formulario-suscripcion.js"></script>

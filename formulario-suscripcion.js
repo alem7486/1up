@@ -66,16 +66,15 @@
     params.set('lang', document.documentElement.lang || 'es');
 
     try {
-      await fetch(SUBSCRIBE_URL, {
-        method: 'POST', mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params.toString()
-      });
+      // La suscripción solo se da por buena si la planilla contesta { ok: true }
+      const respuesta = await fetch(SUBSCRIBE_URL, { method: 'POST', body: params });
+      const datos = await respuesta.json();
+      if (!datos.ok) throw new Error(datos.error || 'sin confirmación');
       setStatus(T.bienvenida, 'success');
       window.dataLayer = window.dataLayer || [];
 window.dataLayer.push({ event: 'suscripcion_newsletter' });
       form.reset();
-      if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Newsletter 1UP' });
+      if (typeof fbq === 'function') fbq('track', 'CompleteRegistration', { content_name: 'Newsletter 1UP' });
     } catch (error) {
       setStatus(T.error, 'error');
       console.error('Suscripción 1UP:', error);
